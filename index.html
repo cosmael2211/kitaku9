@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitaku · Suivi & Rétrospective</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%239bd7ff%22/%3E%3Cstop%20offset=%22.5%22%20stop-color=%22%232f80ff%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%231a3fd1%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22100%22%20height=%22100%22%20rx=%2224%22%20fill=%22%230a0f1e%22/%3E%3Cpath%20d=%22M18.6%2055.4%2019.8%2065%2041.6%2062.8V68.9C41.6%2078.9%2044.6%2082%2055.8%2082C58%2082%2065.3%2082%2067.7%2082C77.1%2082%2080.1%2078.7%2081.4%2067.4C78.4%2066.7%2073.8%2065%2071.5%2063.3C71%2070.9%2070.4%2072.3%2066.8%2072.3C64.9%2072.3%2058.8%2072.3%2057%2072.3C53.1%2072.3%2052.5%2071.9%2052.5%2068.8V61.8L80%2059.1L78.8%2049.9L52.5%2052.3V46.4C58.4%2045.2%2064.1%2043.7%2069.1%2041.8L61.5%2033.7C52.6%2037.3%2038.8%2039.7%2025.7%2041C26.8%2043.2%2028.3%2047.1%2028.6%2049.6C32.8%2049.3%2037.2%2048.8%2041.6%2048.2V53.3ZM19.8%2023.3V40.2H29.9V32.6H68.3V40.2H78.9V23.3H54.5V18H43.9V23.3Z%22%20fill=%22url(%23g)%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090b;--card:#121216;--c2:#1b1b21;--tx:#f5f6f8;--mu:#9b9ca8;--ac:#2f80ff;--ac2:#56b0ff;--bd:#26272f;--g1:#1a1a20;--g2:#0f0f13;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f2f4f8;--card:#fff;--c2:#eceff5;--tx:#0d1117;--mu:#5d6675;--ac:#2f80ff;--ac2:#56b0ff;--bd:#dfe3ec;--g1:#fff;--g2:#f3f5fa;color-scheme:light}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);overflow-x:hidden}
+body{margin:0 auto;background:radial-gradient(1000px 420px at 50% -140px,#2f80ff26,transparent),var(--bg);background-attachment:fixed;color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:1000px;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(95px + env(safe-area-inset-bottom,0px));overflow-x:hidden;word-wrap:break-word}
+h1{font-size:21px;margin:0;background:linear-gradient(90deg,var(--tx),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900;white-space:nowrap}
+h2{font-size:17px;margin:22px 0 10px;display:flex;align-items:center;gap:8px}h2:before{content:"";width:5px;height:18px;border-radius:3px;background:linear-gradient(var(--ac),var(--ac2));flex:none}h3{margin:0 0 4px}
+button,input,select,textarea{font:inherit;color:var(--tx);background:var(--c2);border:1px solid var(--bd);border-radius:12px;padding:8px 11px;max-width:100%}
+button{cursor:pointer;transition:opacity .15s,background .15s}
+button:active{opacity:.8}
+button.on,button.pri{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-color:transparent;font-weight:600}
+button.danger{background:#e74c3c22;color:#ff6b6b;border-color:#e74c3c55}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.mu{color:var(--mu);font-size:12px}.star{color:#f5a623}
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--bd);padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px));z-index:15}
+#nav button{flex:1;max-width:130px;border:0;background:none;font-size:10px;padding:5px 0;border-radius:12px;color:var(--mu)}#nav button span{display:block;font-size:19px;margin-bottom:2px}#nav button.on{background:none;color:var(--ac);font-weight:700}
+
+/* Grilles & Cartes */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+@media(max-width:380px){.grid{grid-template-columns:repeat(2,1fr);gap:8px}}
+.rh{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.rh>.card{flex:none;width:142px;scroll-snap-align:start}
+.card{background:linear-gradient(180deg,var(--g1),var(--g2));border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.card.x{cursor:pointer}
+.cov{height:195px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:32px;position:relative;overflow:hidden;background-size:cover!important;background-position:center!important;flex:none}
+.cov .ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.9;pointer-events:none}
+.cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cov small{position:absolute;top:7px;right:7px;font-size:10px;background:#000c;color:#fff;padding:3px 7px;border-radius:99px;font-weight:700;z-index:2;max-width:85%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cov em{position:absolute;top:7px;left:7px;font-style:normal;font-size:14px;z-index:2;filter:drop-shadow(0 1px 3px #000)}
+.cov .ov{position:absolute;left:0;right:0;bottom:0;padding:22px 9px 7px;background:linear-gradient(transparent,#000e);text-align:left;z-index:2;pointer-events:none}
+.big2{font-size:15px;font-weight:800;color:#fff;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bd{padding:9px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+.bd b{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+.bar{height:6px;background:var(--c2);border-radius:9px;overflow:hidden;margin:4px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:9px}
+
+/* KPIs & Panels */
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}
+.kpi div{background:linear-gradient(180deg,var(--g1),var(--g2));border:1px solid var(--bd);border-radius:16px;display:flex;flex-direction:column-reverse;gap:4px;text-align:left;padding:12px 14px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--tx);overflow:hidden}
+.kpi b{color:var(--ac);font-size:26px;line-height:1.05;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:520px){.k4{grid-template-columns:repeat(2,1fr)}.kpi b{font-size:22px}}
+.panel{background:linear-gradient(180deg,var(--g1),var(--g2));border:1px solid var(--bd);border-radius:18px;padding:13px;margin-bottom:10px;overflow:hidden}
+
+/* Graphiques */
+.h{display:flex;align-items:center;gap:8px;font-size:12px;margin:6px 0}
+.h span:first-child{width:100px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h .bw{flex:1;min-width:20px;display:flex;align-items:center}
+.h i{display:block;height:11px;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:6px}
+.h span:last-child{flex:none;white-space:nowrap}
+.hist{display:flex;align-items:flex-end;gap:4px;height:100px;padding-bottom:18px}
+.hist div{flex:1;background:linear-gradient(var(--ac2),var(--ac));border-radius:5px 5px 0 0;position:relative;min-height:3px}
+.hist span{position:absolute;bottom:-17px;left:0;right:0;text-align:center;font-size:9px;color:var(--mu)}
+
+/* Modales & Formulaires */
+.mod{position:fixed;inset:0;background:#000c;backdrop-filter:blur(4px);z-index:30;overflow-y:auto;padding:14px;display:flex;align-items:flex-start;justify-content:center}
+.mod>div{width:100%;max-width:560px;margin:auto;background:var(--bg);border:1px solid var(--bd);border-radius:20px;padding:16px;box-shadow:0 20px 50px #000a}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.f{grid-template-columns:1fr}.f .w{grid-column:1!important}}
+.f label{font-size:11px;font-weight:600;color:var(--mu);display:flex;flex-direction:column;gap:4px}
+.f .w{grid-column:1/3}
+.prev-img{width:80px;height:112px;border-radius:12px;background:var(--c2);border:1px solid var(--bd);object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;overflow:hidden}
+.prev-img img{width:100%;height:100%;object-fit:cover}
+
+/* Saisons box */
+.season-row{display:grid;grid-template-columns:1fr 100px 100px 36px;gap:6px;align-items:center;background:var(--c2);padding:8px;border-radius:12px;margin-bottom:6px}
+@media(max-width:480px){.season-row{grid-template-columns:1fr 80px 80px 32px}}
+.season-row .fl{grid-column:1/-1;font-size:12px;padding:6px 9px}
+/* Statuts colorés */
+.stb{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--c)}.stb i{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block;flex:none}
+.stchips{display:flex;flex-wrap:wrap;gap:6px}
+button.stc{border:1.5px solid var(--c);color:var(--c);background:transparent;font-size:12px;font-weight:700;padding:6px 10px}
+button.stc.on{background:var(--c);color:#fff;border-color:var(--c)}
+
+/* Wrap & Story */
+.wrap{background:linear-gradient(135deg,#1b1d24,#0e1a33 60%,#2f80ff88);border:1px solid var(--bd);color:#fff;border-radius:20px;padding:18px;margin:10px 0;overflow:hidden}
+.wrap b{font-size:26px;display:block;margin:4px 0}
+.pill{font-size:11px;padding:3px 9px;border-radius:99px;background:var(--c2);color:var(--mu);display:inline-block;white-space:nowrap}
+.ev{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd);font-size:13px}.ev:last-child{border:0}
+.ev .t{width:36px;height:50px;border-radius:8px;background-color:var(--c2);background-size:cover;background-position:center;flex:none;overflow:hidden;position:relative}
+.ev .t img{width:100%;height:100%;object-fit:cover;display:block}
+#toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;padding:10px 16px;border-radius:14px;opacity:0;transition:.3s;z-index:60;pointer-events:none;max-width:90%;text-align:center;font-size:13px;font-weight:600}#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Fullscreen Wrapped */
+#wr{position:fixed;inset:0;background:#000;z-index:50;display:none;align-items:center;justify-content:center}#wr.on{display:flex}
+.ws{position:relative;width:100%;max-width:430px;height:100%;max-height:840px;overflow:hidden;color:#fff;display:flex;flex-direction:column;background:#000}
+@media(min-width:500px){.ws{border-radius:26px;height:94vh}}
+.sl{position:absolute;inset:0;padding:86px 24px 96px;overflow-y:auto;color:#fff;display:flex;flex-direction:column;scrollbar-width:none}.sl::-webkit-scrollbar{display:none}
+.wp{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:16px;right:16px;display:flex;gap:6px;z-index:3}.wp i{flex:1;height:4px;border-radius:4px;background:#ffffff40}.wp i.d{background:#fff}
+.wx{position:absolute;top:calc(26px + env(safe-area-inset-top,0px));right:12px;z-index:4;background:none;border:0;color:#fff;border-radius:50%;width:36px;height:36px;font-size:22px;padding:0}
+.pp{animation:wi .6s ease both}@keyframes wi{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.wn{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:16px;right:16px;display:flex;gap:10px;z-index:5}
+.wn button{flex:1;padding:14px;border-radius:14px;border:0;font-weight:700;background:#ffffff26;backdrop-filter:blur(8px);color:#fff;font-size:15px}.wn button.nx{background:#fff;color:#0b3a7a;flex:2}
+.kk2{font-weight:800;font-size:13px;letter-spacing:2.5px;text-transform:uppercase}
+.cd{font-family:Anton,Impact,"Arial Narrow Bold","Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:.96;word-break:break-word}
+.rk{display:flex;align-items:center;gap:12px;margin-bottom:14px}.sbx{border-radius:24px;padding:16px}
+.cell{aspect-ratio:1;border-radius:10px;border:1px solid #ffffff47;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.bar2{height:12px;background:#ffffff22;border-radius:9px;overflow:hidden}.bar2 i{display:block;height:100%;background:#2f6bff;border-radius:9px}
+
+/* Calendrier */
+.cw{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cw .hd{text-align:center;font-size:11px;color:var(--mu);padding-bottom:2px}
+.dy{aspect-ratio:3/4;position:relative;border-radius:9px;overflow:hidden;background:var(--c2);color:var(--mu);font-size:11px;padding:4px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
+.dy img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.dy.e{cursor:default}.dy.w{color:#fff}.dy.w:before{content:"";position:absolute;inset:0;background:linear-gradient(#0008,transparent 45%,#000e);z-index:1}.dy>*:not(img){position:relative;z-index:2}
+.dy b{font-size:11px}.dy.w b{text-shadow:0 1px 3px #0009}.dy span{align-self:flex-end;font-weight:800;font-size:12px;text-shadow:0 1px 3px #000}
+.dy i{font-style:normal;position:absolute;top:3px;right:3px;background:#000c;border-radius:99px;padding:0 4px;font-size:9px;color:#fff;z-index:2}
+.dy.sel{outline:2px solid var(--ac2);outline-offset:1px}.dy.td b{color:var(--ac2)}.dy.w.td b{text-decoration:underline}
+.yg{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.ym{cursor:pointer;margin:0}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px}.mg i{aspect-ratio:1;border-radius:3px;background:var(--c2);display:block}.mg i.on{background:var(--ac)}
+:root[data-theme="light"]{--bg:#f2f4f8;--card:#fff;--c2:#eceff5;--tx:#0d1117;--mu:#5d6675;--bd:#dfe3ec;--g1:#fff;--g2:#f3f5fa;color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+
+/* Plages d'épisodes (calendrier) */
+.dy span .rg{display:block;text-decoration:none;font-size:8px;font-weight:700;line-height:1;margin-top:1px;white-space:nowrap}
+.season-row .yr{grid-column:1/-1;font-size:12px;padding:6px 9px}
+.season-row .rng{grid-column:1/-1;padding:0;border:0;background:none;height:22px;accent-color:var(--ac)}
+/* ===== Thème doré Awards ===== */
+body.gt{--ac:#e0b43c;--ac2:#ffe08a;--bd:#3a2f14;--g1:#1d1809;--g2:#0f0c05;background:radial-gradient(1000px 460px at 50% -140px,#e0b43c3d,transparent),var(--bg);background-attachment:fixed}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) body.gt{--ac:#a87a00;--ac2:#e0a82e;--bd:#eadfbf;--g1:#fffdf5;--g2:#fbf3d9}}
+:root[data-theme="light"] body.gt{--ac:#a87a00;--ac2:#e0a82e;--bd:#eadfbf;--g1:#fffdf5;--g2:#fbf3d9}
+body.gt button.on,body.gt button.pri{color:#1a1204}
+body.gt #toast{color:#1a1204}
+.awh{text-align:center;padding:22px 12px 16px;margin:10px 0;border-radius:22px;border:1px solid #e0b43c77;background:radial-gradient(120% 90% at 50% 0,#e0b43c33,transparent 70%),linear-gradient(180deg,var(--g1),var(--g2));overflow:hidden}
+.awtr{font-size:46px;filter:drop-shadow(0 4px 14px #e0b43c99)}
+.awk,.awyr,.awyh{font-family:Anton,Impact,"Arial Narrow Bold",sans-serif;background:linear-gradient(90deg,#9a6f00,#e3b341,#ffe9a8,#e3b341,#9a6f00);-webkit-background-clip:text;background-clip:text;color:transparent;text-transform:uppercase}
+.awk{letter-spacing:5px;font-size:25px}
+.awyr{font-size:76px;line-height:1.02}
+.awyh{font-size:34px;line-height:1;margin-bottom:6px}
+.aws{display:flex;gap:8px;margin:8px 0}.aws button{flex:1;padding:12px 6px;font-weight:700}
+.awg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.awc{display:flex;gap:11px;align-items:center;padding:10px;border-radius:16px;border:1px solid var(--bd);background:linear-gradient(180deg,var(--g1),var(--g2));cursor:pointer;position:relative;overflow:hidden}
+.awc.has{border-color:#e0b43c99;box-shadow:inset 0 0 0 1px #e0b43c22,0 0 18px #e0b43c1f}
+.awc.big{grid-column:1/-1;border:2px solid #e0b43c}
+.awi{width:54px;height:76px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;background:var(--c2);position:relative;overflow:hidden;border:1px solid #e0b43c66}
+.awc.big .awi{width:70px;height:98px}
+.awi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.awn{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--ac)}
+.aww{font-size:15px;font-weight:800;margin:2px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.awc:not(.has) .aww{color:var(--mu);font-weight:600}
+.awm{position:absolute;right:9px;top:7px;font-size:16px}
+.awp{cursor:pointer;border-color:#e0b43c55}
+</style></head><body>
+
+<div class="row" style="gap:8px;margin-bottom:6px">
+  <span id="lgo" style="display:flex;flex:none"></span>
+  <h1>Kitaku</h1>
+  <div class="row" style="margin-left:auto;gap:6px">
+    <button class="pri" onclick="openAnimeModal()" style="padding:6px 11px;font-size:13px">+ Anime</button>
+    <button id="und" onclick="undo()" aria-label="Annuler la dernière action" style="padding:6px 11px;font-size:13px">↩</button>
+    <button onclick="openLogModal()" style="padding:6px 11px;font-size:13px">+ Ép.</button>
+    <button id="thm" onclick="toggleTheme()" aria-label="Changer de thème" style="padding:6px 9px;font-size:15px"></button>
+  </div>
+</div>
+
+<main id="v"></main>
+<div id="modal"></div>
+<div id="toast"></div>
+<div id="wr"></div>
+<nav id="nav"></nav>
+
+<script>
+var KD="M18.6 55.4 19.8 65 41.6 62.8V68.9C41.6 78.9 44.6 82 55.8 82C58 82 65.3 82 67.7 82C77.1 82 80.1 78.7 81.4 67.4C78.4 66.7 73.8 65 71.5 63.3C71 70.9 70.4 72.3 66.8 72.3C64.9 72.3 58.8 72.3 57 72.3C53.1 72.3 52.5 71.9 52.5 68.8V61.8L80 59.1L78.8 49.9L52.5 52.3V46.4C58.4 45.2 64.1 43.7 69.1 41.8L61.5 33.7C52.6 37.3 38.8 39.7 25.7 41C26.8 43.2 28.3 47.1 28.6 49.6C32.8 49.3 37.2 48.8 41.6 48.2V53.3ZM19.8 23.3V40.2H29.9V32.6H68.3V40.2H78.9V23.3H54.5V18H43.9V23.3Z";
+function KL(z){return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 100 100" aria-label="Kitaku"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9bd7ff"/><stop offset=".5" stop-color="#2f80ff"/><stop offset="1" stop-color="#1a3fd1"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="#0a0f1e"/><path d="'+KD+'" fill="url(#kg)"/></svg>'}
+
+function curTheme(){return document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("kt-theme",t)}catch(e){}document.getElementById("thm").textContent=t==="dark"?"☀️":"🌙"}
+function toggleTheme(){setTheme(curTheme()==="dark"?"light":"dark")}
+(function(){var t=null;try{t=localStorage.getItem("kt-theme")}catch(e){}if(t)document.documentElement.setAttribute("data-theme",t);document.getElementById("thm").textContent=curTheme()==="dark"?"☀️":"🌙";document.getElementById("lgo").innerHTML=KL(28)})();
+
+var ST={watching:"En cours",pause:"En pause",done:"Terminé"};
+var ORD=["watching","pause","done"];
+var STC={watching:"#2ecc71",pause:"#f5a623",done:"#2f80ff"};
+function stBadge(k){return '<span class="stb" style="--c:'+(STC[k]||"#999")+'"><i></i>'+esc(ST[k]||"")+'</span>'}
+function setSt(k){$("f_status").value=k;ORD.forEach(function(x){var b=$("stc_"+x);if(b)b.classList.toggle("on",x===k)})}
+var TY=["TV","Film","OVA","ONA","Saison"];
+var DJ=["lun","mar","mer","jeu","ven","sam","dim"];
+var S={items:[],log:[],goal:30,prof:{name:"Otaku",av:"🦊"},bdg:{},notif:{},lists:[]};
+
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function pad(n){return String(n).padStart(2,"0")}
+function ld(d){d=d||new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function today(){return ld()}
+function hue(t){var h=0;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))%360;return h}
+function ini(t){return esc((t||"?").split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase())}
+function dur(it){return it.dur||(it.type==="Film"?100:24)}
+function toast(m){var t=$("toast");t.textContent=m;t.className="show";setTimeout(()=>{t.className=""},3000)}
+function byId(id){return S.items.find(i=>String(i.id)===String(id))}
+function dlBlob(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+
+// Fillers : "26-30, 45" -> épisodes ignorés
+function fset(s){var o={};String(s.fill||"").split(/[,;\s]+/).forEach(function(p){var m=p.match(/^(\d+)(?:-(\d+))?$/);if(!m)return;var a=+m[1],b=+(m[2]||m[1]);for(var i=a;i<=b&&i-a<3000;i++)o[i]=1});return o}
+function canonEp(s){var f=fset(s),e=Number(s.ep)||0,c=e;for(var k in f)if(+k<=e)c--;return Math.max(0,c)}
+function advance(s,n){var f=fset(s),t=Number(s.total)||0,pos=Number(s.ep)||0,c=0;
+  while(c<n&&(!t||pos<t)){pos++;if(!f[pos])c++}
+  if(t&&pos<t){var r=pos+1;while(r<=t&&f[r])r++;if(r>t)pos=t}
+  return{pos:pos,n:c}}
+// Calcul global des épisodes et de la saison active
+function getAnimeStats(it){
+  if(it.seasons && it.seasons.length > 0){
+    var totalEp = 0, watchedEp = 0;
+    var activeSeason = it.seasons[0];
+    for(var s of it.seasons){
+      totalEp += Number(s.total)||0;
+      watchedEp += canonEp(s);
+      if((Number(s.ep)||0) < (Number(s.total)||12) && !activeSeason){
+        activeSeason = s;
+      }
+    }
+    // Trouver la saison en cours (la première non terminée)
+    var curr = it.seasons.find(s => (Number(s.ep)||0) < (Number(s.total)||12)) || it.seasons[it.seasons.length-1];
+    return {
+      ep: curr ? Number(curr.ep)||0 : watchedEp,
+      total: curr ? Number(curr.total)||0 : totalEp,
+      seasonLabel: curr ? (curr.name || `Saison ${curr.num}`) : "",
+      totalWatched: watchedEp
+    };
+  }
+  return { ep: Number(it.ep)||0, total: Number(it.total)||0, seasonLabel: it.seasonLabel||"", totalWatched: Number(it.ep)||0 };
+}
+
+function epDisp(it){
+  var st = getAnimeStats(it);
+  return (st.seasonLabel ? st.seasonLabel + " · " : "") + "Ép. " + st.ep;
+}
+
+function cnt(arr){var o={};arr.forEach(x=>{o[x]=(o[x]||0)+1});return Object.keys(o).map(k=>[k,o[k]]).sort((a,b)=>b[1]-a[1])}
+function flat(its){var g=[];(its||S.items).forEach(i=>(i.genres||"").split(",").forEach(x=>{x=x.trim();if(x)g.push(x)}));return g}
+function bars(a,u){var m=a.length?a[0][1]:1;return a.map(x=>'<div class="h"><span title="'+esc(x[0])+'">'+esc(x[0])+'</span><div class="bw"><i style="width:'+Math.max(4,x[1]/m*100)+'%"></i></div><span class="mu">'+x[1]+(u||"")+'</span></div>').join("")}
+function avg(l){var r=l.filter(i=>i.rating);return r.length?(r.reduce((s,i)=>s+Number(i.rating),0)/r.length).toFixed(1):"–"}
+function colBars(a,lab){var mx=Math.max(1,...a);return `<div class="hist">${a.map((v,i)=>`<div style="height:${Math.max(3,v/mx*100)}%"><span>${lab[i]}</span></div>`).join("")}</div>`}
+
+function dayMap(){var m={};S.log.forEach(x=>{m[x.d]=(m[x.d]||0)+x.n});return m}
+function streaks(){var m=dayMap(),ds=Object.keys(m).filter(d=>m[d]>0).sort(),best=0,run=0,pv=null;ds.forEach(d=>{run=(pv&&new Date(d)-new Date(pv)===864e5)?run+1:1;if(run>best)best=run;pv=d});
+ var cur=0,dt=new Date();if(!(m[ld(dt)]>0))dt.setDate(dt.getDate()-1);while(m[ld(dt)]>0){cur++;dt.setDate(dt.getDate()-1)}
+ return{cur:cur,best:best,max:Math.max.apply(null,[0].concat(Object.keys(m).map(k=>m[k])))}}
+
+function bil(P){
+  var L=S.log.filter(x=>x.d&&x.d.indexOf(P)===0&&x.n>0),per={},day={},mins=0,eps=0;
+  L.forEach(x=>{
+    var it=byId(x.id);
+    if(!it)return;
+    per[x.id]=(per[x.id]||0)+x.n;
+    day[x.d]=(day[x.d]||0)+x.n;
+    eps+=x.n;
+    mins+=x.n*dur(it);
+  });
+  var arr=Object.keys(per).map(k=>[byId(k),per[k]]).sort((a,b)=>b[1]-a[1]);
+  var fin=S.items.filter(i=>(i.fin||"").indexOf(P)===0);
+  var added=S.items.filter(i=>(i.added||"").indexOf(P)===0&&!i.old);
+  var seen=arr.map(a=>a[0]);
+  fin.forEach(i=>{if(seen.indexOf(i)<0)seen.push(i)});
+  return{day:day,eps:eps,mins:mins,arr:arr,fin:fin,added:added,seen:seen,gs:cnt(flat(arr.map(a=>a[0]))),stu:cnt(arr.map(a=>a[0].studio).filter(Boolean)),best:seen.filter(i=>i.rating).sort((a,b)=>b.rating-a.rating)[0],days:Object.keys(day).filter(d=>d>0).length}
+}
+function mlabel(m){return new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}
+function pm(m){var d=new Date(+m.slice(0,4),+m.slice(5)-2,1);return d.getFullYear()+"-"+pad(d.getMonth()+1)}
+function period(){return bm==="m"?{P:month,l:mlabel(month)}:{P:String(year),l:String(year)}}
+
+// Compression d'image
+function compressImageFile(file, maxW, maxH, quality){
+  return new Promise((resolve, reject)=>{
+    var reader = new FileReader();
+    reader.onload = function(e){
+      var img = new Image();
+      img.onload = function(){
+        var w = img.width, h = img.height;
+        var ratio = Math.min(maxW / w, maxH / h, 1);
+        var cw = Math.round(w * ratio), ch = Math.round(h * ratio);
+        var canvas = document.createElement("canvas");
+        canvas.width = cw; canvas.height = ch;
+        var ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, cw, ch);
+        resolve(canvas.toDataURL("image/jpeg", quality || 0.82));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function loadImg(u){
+  return new Promise(r=>{
+    if(!u||window.NOIMG) return r(null);
+    var done=false, fin=v=>{if(!done){done=true;r(v)}};
+    // essais successifs : direct (CORS) -> proxy CORS -> sans CORS (affichage seulement)
+    var tries=u.startsWith("data:")?[[u,false]]:[[u,true],["https://images.weserv.nl/?url="+encodeURIComponent(u.replace(/^https?:\/\//,"")),true],[u,false]];
+    (function next(k){
+      if(k>=tries.length) return fin(null);
+      var i=new Image();
+      if(tries[k][1]) i.crossOrigin="anonymous";
+      i.onload=()=>fin(i);
+      i.onerror=()=>next(k+1);
+      i.src=tries[k][0];
+    })(0);
+    setTimeout(()=>fin(null),12000);
+  });
+}
+
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+var FCOND='Anton,Impact,"Arial Narrow Bold","Arial Narrow",sans-serif',FSANS='Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+function spT(x,t,px,py,sz,w,col,sp){x.font=w+" "+sz+"px "+FSANS;x.fillStyle=col;x.textAlign="left";var cx=px;for(const ch of t){x.fillText(ch,cx,py);cx+=x.measureText(ch).width+sp}}
+function dc(x,im,a,b,w,h,t){if(im){var sc=Math.max(w/im.width,h/im.height),dw=im.width*sc,dh=im.height*sc;x.drawImage(im,a+(w-dw)/2,b+(h-dh)/2,dw,dh)}else{x.fillStyle="hsl("+hue(t)+",55%,35%)";x.fillRect(a,b,w,h);x.fillStyle="#fff";x.font="800 "+Math.round(w/3)+"px "+FSANS;x.textAlign="center";x.fillText(t.slice(0,2).toUpperCase(),a+w/2,b+h/2+w/10)}}
+
+async function mkStory(P,label){
+ try{await Promise.all([document.fonts.load("150px Anton"),document.fonts.load("700 36px Inter"),document.fonts.load("800 36px Inter")])}catch(e){}
+ var B=bil(P),c=document.createElement("canvas");c.width=1080;c.height=1920;var x=c.getContext("2d"),yr=P.length===4,top=B.arr.slice(0,6),imgs=await Promise.all(top.map(a=>loadImg(a[0].cover)));
+ x.fillStyle="#070709";x.fillRect(0,0,1080,1920);x.fillStyle="#1E56E8";x.beginPath();x.arc(1000,80,380,0,Math.PI*2);x.fill();
+ x.save();x.translate(64,58);x.scale(.78,.78);x.fillStyle="#0a0f1e";x.beginPath();if(x.roundRect)x.roundRect(0,0,100,100,24);else x.rect(0,0,100,100);x.fill();var lgr=x.createLinearGradient(0,0,100,100);lgr.addColorStop(0,"#9bd7ff");lgr.addColorStop(.5,"#2f80ff");lgr.addColorStop(1,"#1a3fd1");x.fillStyle=lgr;x.fill(new Path2D(KD));x.restore();
+ x.font="700 33px "+FSANS;x.fillStyle="#fff";x.textAlign="left";x.fillText("Kitaku",158,108);var lw=x.measureText("Kitaku").width;x.fillStyle="#3B82F6";x.fillText(".",158+lw,108);
+ spT(x,String(S.prof.name||"").toUpperCase().slice(0,16),64,228,36,"800","#7FB0FF",7);
+ var mo=yr?P:new Date(+P.slice(0,4),+P.slice(5)-1,1).toLocaleDateString("fr-FR",{month:"long"}).toUpperCase(),l1="MON "+mo,l2="ANIME",fs=150;
+ x.font=fs+"px "+FCOND;var asc=x.measureText("H").actualBoundingBoxAscent||fs*.72;fs=Math.round(fs*112/asc);x.font=fs+"px "+FCOND;var w1=x.measureText(l1).width;if(w1>930){fs=Math.floor(fs*930/w1);x.font=fs+"px "+FCOND}
+ x.fillStyle="#F3EFE8";x.textAlign="left";x.fillText(l1,64,362);x.fillText(l2,64,486);
+ var t0=top[0];x.save();x.translate(192,745);x.rotate(-3*Math.PI/180);x.shadowColor="rgba(0,0,0,.7)";x.shadowBlur=50;x.shadowOffsetY=22;rr(x,-133,-185,266,370,16);x.fillStyle="#1b1b20";x.fill();x.shadowColor="transparent";rr(x,-133,-185,266,370,16);x.clip();
+ if(t0)dc(x,imgs[0],-133,-185,266,370,t0[0].title);else{x.fillStyle="#26262d";x.fillRect(-133,-185,266,370)}x.restore();
+ spT(x,yr?"SÉRIE DE L’ANNÉE":"SÉRIE DU MOIS",369,688,28,"700","#8d8d98",5);
+ var tt=t0?t0[0].title:"Aucune série",ts=56;x.font="800 "+ts+"px "+FSANS;while(x.measureText(tt).width>640&&ts>30){ts-=2;x.font="800 "+ts+"px "+FSANS}x.fillStyle="#fff";x.fillText(tt,369,756);
+ x.font="500 36px "+FSANS;x.fillStyle="#c9c9d2";x.fillText(t0?t0[1]+" épisode"+(t0[1]>1?"s":"")+" vu"+(t0[1]>1?"s":""):"Ajoute tes épisodes vus",369,816);
+ x.font="150px "+FCOND;var a2=x.measureText("H").actualBoundingBoxAscent||108,ns=Math.round(150*80/a2);
+ function tile(a,b,bg,fg,num,lb){x.fillStyle=bg;rr(x,a,b,468,188,34);x.fill();x.fillStyle=fg;x.textAlign="left";var n=String(num),px=a+35;if(n[0]==="+"){x.font="800 "+Math.round(ns*.62)+"px "+FSANS;x.fillText("+",px,b+108);px+=x.measureText("+").width+4;n=n.slice(1)}x.font=ns+"px "+FCOND;x.fillText(n,px,b+108);x.font="700 38px "+FSANS;x.fillText(lb,a+35,b+157)}
+ var ne=B.eps,ns2=B.arr.length;
+ tile(64,995,"#1E56E8","#fff",ne,ne>1?"épisodes vus":"épisode vu");tile(548,995,"#17171c","#fff",B.days,B.days>1?"jours de visionnage":"jour de visionnage");
+ tile(64,1205,"#17171c","#fff","+"+B.added.length,"en collection");tile(548,1205,"#F1ECE4","#15151a",ns2,ns2>1?"séries vues":"série vue");
+ var nr=B.seen.filter(i=>i.rating).length;x.fillStyle="#0c1a44";rr(x,64,1445,952,100,36);x.fill();x.fillStyle="#fff";x.font="66px "+FCOND;x.textAlign="left";x.fillText(nr+" NOTE"+(nr>1?"S":""),99,1520);
+ spT(x,"MES "+ns2+" SÉRIE"+(ns2>1?"S":""),64,1630,30,"700","#8d8d98",6);
+ var shown=ns2>6?5:Math.min(6,top.length);
+ for(var i=0;i<shown;i++){var cx=64+i*154;x.save();rr(x,cx,1660,140,200,12);x.clip();dc(x,imgs[i],cx,1660,140,200,top[i][0].title);x.restore()}
+ if(ns2>6){var cx2=64+5*154;x.fillStyle="#17171c";rr(x,cx2,1660,140,200,12);x.fill();x.fillStyle="#fff";x.font="52px "+FCOND;x.textAlign="center";x.fillText("+"+(ns2-5),cx2+70,1775)}
+ return c}
+
+async function refreshStory(){var t=++stok,p=period();try{var c=await mkStory(p.P,p.l);if(t!==stok||!$("sc"))return;c.style.cssText="width:100%;max-width:340px;border-radius:16px;display:block;margin:auto";$("sc").innerHTML="";$("sc").appendChild(c);c._P=p.P;SC_=c}catch(e){if($("sc"))$("sc").textContent="Image indisponible."}}
+function stP(){return wr?{P:wr.P,l:wr.l}:period()}
+async function storyBlob(p){
+ var go=function(cv){return new Promise(function(res,rej){try{cv.toBlob(function(b){b?res(b):rej(new Error("blob"))},"image/png")}catch(e){rej(e)}})};
+ var c=(SC_&&SC_._P===p.P)?SC_:null;
+ try{if(!c){c=await mkStory(p.P,p.l);c._P=p.P}return await go(c)}
+ catch(e){window.NOIMG=true;try{c=await mkStory(p.P,p.l);toast("Pochettes externes bloquées : image sans couvertures");return await go(c)}finally{window.NOIMG=false}}}
+async function shareStory(){var p=stP();try{var b=await storyBlob(p),f=new File([b],"bilan-anime-"+p.P+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"Mon bilan anime"})}catch(e){}return}dlBlob(b,f.name)}catch(e){toast("Image impossible à générer")}}
+async function dlStory(){var p=stP();try{var b=await storyBlob(p);dlBlob(b,"bilan-anime-"+p.P+".png")}catch(e){toast("Image impossible à générer")}}
+
+// Wrapped Slides
+var WB="#1E56E8",WL="#7FB0FF",DN=["lundi","mardi","mercredi","jeudi","vendredi","samedi","dimanche"];
+function wrOpen(){var p=period();wr={i:0,P:p.P,l:p.l,m:bm,B:bil(p.P)};$("wr").className="on";wrDraw()}
+function wrClose(){wr=null;$("wr").className="";$("wr").innerHTML="";if(tab==="bilan")render()}
+function wrGo(d){if(!wr)return;var i=wr.i+d;if(i<0)return;if(i>=SL.length){wrClose();return}wr.i=i;wrDraw()}
+function pl(n,a,b){return n>1?b:a}
+function mname(w){return w.m==="m"?new Date(+w.P.slice(0,4),+w.P.slice(5)-1,1).toLocaleDateString("fr-FR",{month:"long"}):w.P}
+function kick(t,c){return `<div class="kk2 pp" style="color:${c||"#fff"}">${t}</div>`}
+function cov(it,w,h,r){return `<div style="width:${w}px;height:${h}px;border-radius:${r||9}px;flex:none;background:${gr(it)};position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff">${it.cover?`<img src="${esc(it.cover)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:ini(it.title)}</div>`}
+var LOGO='<div style="display:flex;align-items:center;gap:10px">'+KL(38)+'<b style="font-size:22px">Kitaku</b></div>';
+
+function w1(w){var nm=mname(w).toUpperCase(),el=w.m==="m"?(/^[AEIOUH]/.test(nm)?"D’":"DE "):"";
+ return ["#0b0b10",`<div style="position:absolute;right:-140px;top:-150px;width:400px;height:400px;border-radius:50%;background:${WB};pointer-events:none"></div><div style="position:relative;flex:1;display:flex;flex-direction:column"><div style="margin-top:-30px">${LOGO}</div><div class="kk2 pp" style="color:${WL};margin-top:64px;animation-delay:.1s">${esc(String(S.prof.name||"").toUpperCase().slice(0,18))}</div><div class="cd pp" style="font-size:78px;margin:12px 0 0;animation-delay:.2s">TON BILAN<br>${w.m==="m"?el+esc(nm):esc(nm)}</div><p class="pp" style="animation-delay:.4s;font-size:18px;color:#b6bccd;margin-top:22px;line-height:1.4">Ton ${w.m==="m"?"mois":"année"} en anime, en quelques slides.<br>Appuie sur « Suivant » pour commencer.</p></div>`]}
+function w2(w){var B=w.B,ks=Object.keys(B.day).sort((a,b)=>B.day[b]-B.day[a]),wd=[0,0,0,0,0,0,0];ks.forEach(k=>{wd[(new Date(k+"T12:00:00").getDay()+6)%7]+=B.day[k]});var fw=wd.indexOf(Math.max(...wd)),mk=ks[0],cal="";
+ if(w.m==="m"){var y=+w.P.slice(0,4),m=+w.P.slice(5)-1,dim=new Date(y,m+1,0).getDate(),first=(new Date(y,m,1).getDay()+6)%7;cal=["L","M","M","J","V","S","D"].map(d=>`<div style="text-align:center;font-weight:800;font-size:13px">${d}</div>`).join("");for(var i=0;i<first;i++)cal+="<div></div>";
+  for(var d=1;d<=dim;d++){var k=w.P+"-"+pad(d),v=B.day[k]||0,mx=k===mk;cal+=`<div class="cell" style="${mx?"background:#fff;color:"+WB:v>0?"background:#ffffff55;color:#0a1f66":""}">${d}</div>`}}
+ else{var mo=[];for(var q=1;q<=12;q++)mo.push(bil(w.P+"-"+pad(q)).eps);var mm=Math.max(...mo);cal=mo.map((v,i)=>`<div class="cell" style="flex-direction:column;font-size:11px;${v&&v===mm?"background:#fff;color:"+WB:v?"background:#ffffff55;color:#0a1f66":""}">${["jan","fév","mar","avr","mai","juin","juil","août","sep","oct","nov","déc"][i]}<b>${v}</b></div>`).join("")}
+ return [WB,`${kick("EN "+esc(mname(w).toUpperCase())+", TU AS REGARDÉ")}<div class="row" style="align-items:flex-end;gap:10px;flex-wrap:nowrap;margin-top:4px"><div class="cd pp" style="font-size:140px;line-height:.86;animation-delay:.1s" data-to="${B.eps}">0</div><div class="cd pp" style="font-size:36px;padding-bottom:10px;animation-delay:.2s">${pl(B.eps,"ÉPISODE","ÉPISODES")}</div></div>`+
+ (B.eps?`<p class="pp" style="font-size:17px;margin:6px 0;animation-delay:.3s">sur ${B.arr.length} série${pl(B.arr.length,"","s")} différente${pl(B.arr.length,"","s")}, en ${B.days} jour${pl(B.days,"","s")}.</p><p class="pp" style="font-size:16px;margin:0 0 14px;animation-delay:.35s">Record : le ${w.m==="m"?+mk.slice(8):new Date(mk+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"})} (${B.day[mk]} ép.).</p>`:`<p style="font-size:18px">Aucun épisode enregistré sur cette période.</p>`)+
+ `<div class="sbx pp" style="background:#00000030;animation-delay:.4s"><div style="display:grid;grid-template-columns:repeat(${w.m==="m"?7:4},1fr);gap:6px">${cal}</div></div>`]}
+function w3(w){var B=w.B,t=B.arr[0],bg="radial-gradient(120% 55% at 50% -5%,#1e56e870,transparent 70%),#08080d";if(!t)return[bg,`${kick("TA SÉRIE DU MOIS",WL)}<p style="margin-top:40px;font-size:18px">Aucun épisode enregistré sur cette période.</p>`];
+ var it=t[0],n=t[1],st=getAnimeStats(it),pc=st.total?Math.min(100,st.ep/st.total*100):0,fin=st.total&&st.ep>=st.total,fs=it.title.length>26?28:it.title.length>16?36:48;
+ return[bg,`${kick(w.m==="m"?"TA SÉRIE DU MOIS":"TA SÉRIE DE L’ANNÉE",WL)}<div class="pp" style="margin:18px auto 0;width:58%;aspect-ratio:2/3;border-radius:16px;background:${gr(it)};position:relative;overflow:hidden;transform:rotate(2deg);box-shadow:0 24px 50px #000a;animation-delay:.15s;flex:none">${it.cover?`<img src="${esc(it.cover)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:""}</div><div class="cd pp" style="font-size:${fs}px;margin-top:20px;animation-delay:.25s;color:#fff">${esc(it.title)}</div><p class="pp" style="font-size:17px;margin:8px 0 12px;animation-delay:.35s"><b>${n} épisode${pl(n,"","s")}</b> regardé${pl(n,"","s")} ${w.m==="m"?"ce mois-ci":"cette année"}.</p><div class="bar2 pp" style="animation-delay:.4s"><i style="width:${pc}%"></i></div><div class="row pp" style="justify-content:space-between;color:#9aa3bd;font-size:14px;margin-top:8px;animation-delay:.45s"><span>${st.ep} / ${st.total||"?"} ép.</span><span>${fin?"terminé":st.total?(st.total-st.ep)+" restant"+pl(st.total-st.ep,"","s"):"en cours"}</span></div>`]}
+function w4(w){var B=w.B,a=B.arr.slice(0,5),n=B.arr.length;
+ return["#15151c",`${kick(w.m==="m"?"TES SÉRIES DU MOIS":"TES SÉRIES DE L’ANNÉE",WL)}<div class="cd pp" style="font-size:60px;margin:6px 0 20px;animation-delay:.1s">${n} SÉRIE${pl(n,"","S")}<br>REGARDÉE${pl(n,"","S")}</div>`+(a.length?a.map((x,k)=>`<div class="rk pp" style="animation-delay:${.15+k*.1}s"><div class="cd" style="font-size:38px;width:42px;text-align:center;flex:none;color:${k?"#3b3f52":"#3B82F6"}">${k+1}</div>${cov(x[0],56,80)}<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x[0].title)}</div><div style="color:#8e93a4;font-size:14px">${x[1]} épisode${pl(x[1],"","s")}</div></div></div>`).join(""):'<p style="color:#8e93a4">Aucune série sur cette période.</p>')]}
+function w5(w){var n=S.items.filter(i=>(i.added||"").indexOf(w.P)===0&&!i.old),fin=n.filter(i=>i.status==="done").length;
+ return[WB,`${kick("TU AS COMMENCÉ")}<div class="row" style="align-items:flex-end;gap:10px;flex-wrap:nowrap"><div class="cd pp" style="font-size:150px;line-height:.86;animation-delay:.1s" data-to="${n.length}">0</div><div class="cd pp" style="font-size:34px;padding-bottom:10px;animation-delay:.2s">${pl(n.length,"NOUVEL<br>ANIME","NOUVEAUX<br>ANIMES")}</div></div>`+(n.length?`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px">${n.slice(0,6).map((it,k)=>`<div class="pp" style="animation-delay:${.3+k*.08}s"><div style="aspect-ratio:2/3;border-radius:12px;background:${gr(it)};position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px">${it.cover?`<img src="${esc(it.cover)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:ini(it.title)}</div><div style="font-size:11px;margin-top:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(it.title)}</div></div>`).join("")}</div>`:`<p style="font-size:18px;margin-top:20px">Ajoute de nouveaux animes depuis le bouton « + Anime ».</p>`)]}
+function w6(w){var B=w.B,r=B.seen.filter(i=>i.rating).sort((a,b)=>b.rating-a.rating),n=r.length;
+ return["#15151c",`${kick("TES NOTES",WL)}<div class="cd pp" style="font-size:60px;margin:6px 0 20px;animation-delay:.1s">${n} ANIME${pl(n,"","S")}<br>NOTÉ${pl(n,"","S")}</div>`+(n?r.slice(0,5).map((it,k)=>`<div class="rk pp" style="animation-delay:${.15+k*.1}s">${cov(it,56,80)}<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.title)}</div><div class="star" style="font-size:18px">${"★".repeat(Math.floor(it.rating))}${it.rating%1?"½":""}<span style="color:#3b3f52">${"★".repeat(5-Math.ceil(it.rating))}</span></div></div></div>`).join(""):'<p style="color:#8e93a4;font-size:16px">Note tes animes depuis leur fiche pour les retrouver ici.</p>')]}
+function w7(w){var s=streaks();
+ return[WB,`${kick("TON RYTHME")}<div class="row" style="align-items:flex-end;gap:10px;flex-wrap:nowrap"><div class="cd pp" style="font-size:150px;line-height:.86;animation-delay:.1s" data-to="${s.best}">0</div><div class="cd pp" style="font-size:34px;padding-bottom:10px;animation-delay:.2s">JOURS<br>D’AFFILÉE</div></div><p class="pp" style="font-size:18px;margin:10px 0;animation-delay:.3s">Ta plus longue série de jours consécutifs. Série actuelle : ${s.cur} jour${pl(s.cur,"","s")}.</p>`]}
+function w8(){return["#08080d",`${kick("TON BILAN EN UNE IMAGE",WL)}<div id="wsc" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin:12px 0;color:#9aa3bd">Création de l’image…</div><div class="row" style="justify-content:center"><button class="pri" style="background:${WB}" onclick="shareStory()">📤 Partager</button><button style="background:#ffffff1f;color:#fff;border:0" onclick="dlStory()">⬇️ Télécharger</button></div>`]}
+var SL=[w1,w2,w3,w4,w5,w6,w7,w8];
+function wrDraw(){var w=wr,i=w.i,r=SL[i](w),bar="";for(var k=0;k<SL.length;k++)bar+=`<i class="${k<=i?"d":""}"></i>`;
+ $("wr").innerHTML=`<div class="ws"><div class="sl" style="background:${r[0]}">${r[1]}</div><div class="wp">${bar}</div><button class="wx" onclick="wrClose()" aria-label="Fermer">✕</button><div class="wn"><button onclick="wrGo(-1)" style="${i?"":"visibility:hidden"}">←</button><button class="nx" onclick="wrGo(1)">${i===SL.length-1?"Terminer":"Suivant →"}</button></div></div>`;
+ $("wr").querySelectorAll("[data-to]").forEach(countUp);fitCd();if(SL[i]===w8)wrImg()}
+function countUp(el){var to=+el.getAttribute("data-to"),t0=Date.now();(function f(){var k=Math.min(1,Math.max(0,(Date.now()-t0-250)/700));el.textContent=Math.round(to*k*(2-k));if(k<1)requestAnimationFrame(f);else fitCd()})()}
+function fitCd(){try{var r=$("wr");if(!r)return;r.querySelectorAll(".cd").forEach(k=>{var g=0;while(g++<30 && k.scrollWidth>k.clientWidth+1){var fs=parseFloat(getComputedStyle(k).fontSize)||36;k.style.fontSize=Math.max(20,fs*.92)+"px"}})}catch(e){}}
+async function wrImg(){var w=wr;if(!w)return;try{var c=await mkStory(w.P,w.l);if(!wr||SL[wr.i]!==w8||!$("wsc"))return;c.style.cssText="max-height:100%;max-width:100%;border-radius:16px;box-shadow:0 10px 40px #0008";$("wsc").innerHTML="";$("wsc").appendChild(c);c._P=w.P;SC_=c}catch(e){}}
+
+var tab="animes",bm="m",month=ld().slice(0,7),year=new Date().getFullYear(),am=ld().slice(0,7),cmode="m",cy=year,sd=ld(),stok=0,SC_=null,wr=null,filterSt="watching",searchQ="";
+function SK(){return "kitaku_retro_v3"}
+function blank(){return{items:[],log:[],goal:30,prof:{name:"Otaku",av:"🦊"},bdg:{},notif:{},lists:[],awards:{}}}
+function norm(){
+  S.items=S.items||[]; S.log=S.log||[]; S.lists=S.lists||[]; S.awards=S.awards||{}; S.goal=S.goal||30; S.prof=S.prof||{name:"Otaku",av:"🦊"};
+  // Migration automatique des anciens formats vers le multi-saisons
+  S.items.forEach(it => {
+    if(it.status==="plan"||it.status==="drop") it.status="watching";
+    if(!it.seasons || !Array.isArray(it.seasons)){
+      it.seasons = [{
+        num: 1,
+        name: it.seasonLabel || "Saison 1",
+        ep: Number(it.ep)||0,
+        total: Number(it.total)||12
+      }];
+    }
+  });
+}
+function loadS(){
+  S=blank();
+  try{
+    var r=localStorage.getItem(SK()) || localStorage.getItem("kitaku_retro_v2") || localStorage.getItem("kitaku_retro_v1");
+    if(r)Object.assign(S,JSON.parse(r));
+  }catch(e){}
+  norm();
+}
+var HIST=[],LAST=null,noHist=false,fbUser=null,pushT;
+function save(){S.t=Date.now();var js=JSON.stringify(S);
+  if(!noHist&&LAST){HIST.push(LAST);if(HIST.length>25)HIST.shift()}
+  LAST=js;
+  try{localStorage.setItem(SK(),js)}catch(e){toast("⚠️ Stockage plein ! Exporte tes données.")}
+  cloudPush()}
+function cloudPush(){if(!fbUser||!window.KC)return;clearTimeout(pushT);pushT=setTimeout(function(){KC.push().catch(function(){toast("☁️ Sync impossible (données trop lourdes ? utilise des liens pour les images)")})},1500)}
+function undo(){if(!HIST.length){toast("Rien à annuler");return}
+  S=Object.assign(blank(),JSON.parse(HIST.pop()));norm();noHist=true;save();noHist=false;render();toast("↩ Action annulée")}
+function updUndo(){var b=$("und");if(b){b.disabled=!HIST.length}}
+function gr(it){var h=hue(it.title||"");return "linear-gradient(135deg,hsl("+h+",65%,45%),hsl("+(h+50)+",70%,30%))"}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+
+function cardR(it, sub, showQuickAdd){
+  var st = getAnimeStats(it);
+  var epText = sub || (st.total ? `${st.ep} / ${st.total} ép.` : `${st.ep} ép.`);
+  var pct = st.total ? Math.min(100, Math.round(st.ep / st.total * 100)) : 0;
+  return `<div class="card x" style="border-top:3px solid ${STC[it.status]||"var(--bd)"}" onclick="openAnimeModal('${esc(it.id)}')">
+    <div class="cov" style="background:${gr(it)}">
+      <span class="ini">${ini(it.title)}</span>
+      ${it.cover ? `<img src="${esc(it.cover)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
+      ${it.fav ? "<em>❤️</em>" : ""}
+      ${st.seasonLabel ? `<small>${esc(st.seasonLabel)}</small>` : (it.rating ? `<small>★ ${it.rating}</small>` : "")}
+      <div class="ov"><span class="big2">${esc(epText)}</span></div>
+    </div>
+    <div class="bd">
+      <div>
+        <b title="${esc(it.title)}">${esc(it.title)}</b>
+        ${st.total ? `<div class="bar"><i style="width:${pct}%"></i></div>` : ""}
+        <div class="mu" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${stBadge(it.status)}${it.rating?" · ★ "+it.rating:""}${it.genres ? " · "+esc(it.genres) : ""}</div>
+      </div>
+      ${showQuickAdd ? `<button class="pri" style="width:100%;padding:6px;font-size:12px;margin-top:4px" onclick="event.stopPropagation();quickEp('${esc(it.id)}',1)">+1 Épisode</button>` : ""}
+    </div>
+  </div>`;
+}
+
+// Incrémente l'épisode dans la saison active en cours
+function quickEp(id, delta){
+  var it = byId(id);
+  if(!it || !it.seasons || !it.seasons.length) return;
+  // Trouver la saison active (première non finie)
+  var activeSeason = it.seasons.find(s => (Number(s.ep)||0) < (Number(s.total)||12)) || it.seasons[it.seasons.length-1];
+  var oldEp = Number(activeSeason.ep)||0;
+  var adv = advance(activeSeason, delta), newEp = adv.pos, diff = adv.n, moved = newEp !== (Number(activeSeason.ep)||0);
+  if(diff === 0 && !moved){ toast("Saison déjà au maximum ("+activeSeason.total+" ép.)"); return; }
+  
+  activeSeason.ep = newEp;
+  if(!it.started && newEp > 0) it.started = today();
+  
+  // Vérifier si toutes les saisons sont finies
+  var allDone = it.seasons.every(s => s.total && (Number(s.ep)||0) >= Number(s.total));
+  if(allDone){ it.status = "done"; it.fin = today(); }
+  else if(it.status === "plan" && newEp > 0){ it.status = "watching"; }
+  
+  S.log.push({ id: it.id, d: today(), n: diff, e: newEp, r: [{s: activeSeason.name||"", f: oldEp, e: newEp}], t: Date.now() });
+  save();
+  render();
+  var st = getAnimeStats(it);
+  toast(`${it.title} (${st.seasonLabel || 'Saison'}) : Ép. ${newEp} enregistré !`);
+}
+
+// Modale d'édition des saisons
+var tempCover = "", tempSeasons = [], curId = "";
+function openAnimeModal(id){
+  var it = id ? byId(id) : null; curId = id||"";
+  tempCover = it ? (it.cover || "") : "";
+  tempSeasons = it && it.seasons ? JSON.parse(JSON.stringify(it.seasons)) : [
+    { num: 1, name: "Saison 1", ep: 0, total: 12 }
+  ];
+  var isNew = !it;
+  var d = it || {
+    title: "", type: "TV", status: "watching",
+    rating: 0, genres: "", studio: "", fav: false
+  };
+
+  renderAnimeModalHtml(isNew, d);
+}
+
+function renderAnimeModalHtml(isNew, d){
+  var wh = d.when || "exact", Yn = new Date().getFullYear();
+  var esv = (d.es !== undefined && d.es !== "") ? d.es : activeIdx({seasons: tempSeasons});
+  var nxEp = ((tempSeasons[+esv] && Number(tempSeasons[+esv].ep)) || 0) + 1;
+  var seasonsHtml = tempSeasons.map((s, idx) => `
+    <div class="season-row">
+      <input type="text" placeholder="Nom (ex: S3, Arc Final)" value="${esc(s.name||('Saison '+s.num))}" oninput="tempSeasons[${idx}].name=this.value">
+      <input type="number" id="sv_${idx}" min="0" placeholder="Vus" value="${Number(s.ep)||0}" oninput="setSE(${idx},this.value)">
+      <input type="number" id="st_${idx}" min="0" placeholder="Total" value="${Number(s.total)||0}" oninput="setST(${idx},this.value)">
+      <button type="button" class="danger" onclick="removeSeason(${idx})" title="Supprimer cette saison" style="padding:6px 0;font-size:14px">✕</button>
+      <input class="rng" type="range" id="sr_${idx}" min="0" max="${Number(s.total)||Math.max(Number(s.ep)||0,24)}" value="${Number(s.ep)||0}" oninput="setSE(${idx},this.value,1)" aria-label="Épisode atteint (approximatif)">
+      <input class="yr" type="text" inputmode="numeric" maxlength="4" placeholder="Année de sortie de cette saison (ex : 2026)" value="${esc(s.year||'')}" oninput="this.value=this.value.replace(/\\D/g,'');tempSeasons[${idx}].year=parseInt(this.value,10)||''">
+      <input class="fl" type="text" placeholder="Fillers à sauter (ex: 26-30, 45)" value="${esc(s.fill||'')}" oninput="tempSeasons[${idx}].fill=this.value">
+    </div>
+  `).join("");
+
+  $("modal").innerHTML = `<div class="mod" onclick="if(event.target===this)closeModal()">
+    <div>
+      <div class="row" style="justify-content:space-between;margin-bottom:12px">
+        <h3 style="font-size:18px">${isNew ? "✨ Nouvel anime & Saisons" : "✏️ Modifier l’anime & Saisons"}</h3>
+        <button onclick="closeModal()" style="padding:5px 10px">✕</button>
+      </div>
+
+      <div class="row" style="gap:12px;margin-bottom:14px;align-items:flex-start;flex-wrap:nowrap">
+        <div id="m_prev" class="prev-img" style="background:${gr(d)}">
+          ${tempCover ? `<img src="${esc(tempCover)}">` : ini(d.title||"AN")}
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+          <span class="mu" style="font-weight:700;color:var(--tx)">Image de couverture (PC & Mobile)</span>
+          <input type="file" id="m_file" accept="image/*" hidden onchange="handleCoverUpload(this)">
+          <div class="row">
+            <button type="button" class="pri" onclick="$('m_file').click()" style="font-size:12px;padding:6px 10px">📁 Choisir sur l'appareil</button>
+            ${tempCover ? `<button type="button" onclick="clearCover()" style="font-size:12px;padding:6px 10px">Retirer</button>` : ""}
+          </div>
+          <input type="url" id="m_url" placeholder="Ou coller un lien d'image (https://...)" value="${tempCover && !tempCover.startsWith('data:') ? esc(tempCover) : ''}" oninput="updateCoverUrl(this.value)" style="font-size:12px;padding:6px 9px">
+        </div>
+      </div>
+
+      <form onsubmit="saveAnimeForm(event, '${isNew ? "" : esc(d.id)}')" class="f" novalidate>
+        <label class="w">Titre de l'anime *
+          <input id="f_title" required placeholder="Ex: Ranma 1/2, Solo Leveling..." value="${esc(d.title)}">
+        </label>
+
+        <div class="w">
+          <div class="row" style="justify-content:space-between;margin-bottom:4px">
+            <span style="font-size:11px;font-weight:600;color:var(--mu)">Gérer les saisons & épisodes par saison</span>
+            <button type="button" onclick="addSeason()" style="font-size:11px;padding:4px 8px">+ Ajouter une saison</button>
+          </div>
+          <div style="max-height:260px;overflow-y:auto;padding-right:2px">${seasonsHtml}</div>
+        </div>
+
+        <div class="w" style="display:flex;flex-direction:column;gap:4px">
+          <span style="font-size:11px;font-weight:600;color:var(--mu)">Statut</span>
+          <input type="hidden" id="f_status" value="${d.status||"watching"}">
+          <div class="stchips">${ORD.map(k=>`<button type="button" id="stc_${k}" class="stc ${(d.status||"watching")===k?"on":""}" style="--c:${STC[k]}" onclick="setSt('${k}')">${ST[k]}</button>`).join("")}</div>
+        </div>
+        <label>Format
+          <select id="f_type">
+            ${TY.map(t=>`<option value="${t}" ${d.type===t?"selected":""}>${t}</option>`).join("")}
+          </select>
+        </label>
+        <label>Durée / ép. (minutes)
+          <input id="f_dur" type="number" min="1" value="${Number(d.dur)||24}">
+        </label>
+        <label>Note (0 à 5 ★)
+          <select id="f_rat">
+            <option value="0" ${!d.rating?"selected":""}>Non noté</option>
+            ${[.5,1,1.5,2,2.5,3,3.5,4,4.5,5].map(n=>`<option value="${n}" ${Number(d.rating)===n?"selected":""}>${n} ★</option>`).join("")}
+          </select>
+        </label>
+        ${isNew ? `        <div class="w" style="background:var(--c2);padding:10px;border-radius:12px;display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:11px;font-weight:600;color:var(--mu)">📅 Quand l'as-tu regardé ?</span>
+          <select id="f_when" onchange="whenChg()">
+            <option value="exact" ${wh==="exact"?"selected":""}>Date précise</option>
+            ${[Yn-1,Yn].map(y=>`<option value="${y}" ${wh===String(y)?"selected":""}>Environ en ${y} (je ne sais plus le jour)</option>`).join("")}
+          </select>
+          <div id="w_exact" style="${wh==="exact"?"":"display:none"}"><input id="f_date" type="date" value="${esc(d.date||today())}" style="width:100%"></div>
+          <div id="w_mon" style="${wh==="exact"?"display:none":""}"><select id="f_mon" style="width:100%"><option value="">Mois : je ne sais plus</option>${MOIS.map((m,i)=>`<option value="${pad(i+1)}" ${d.mon===pad(i+1)?"selected":""}>${m}</option>`).join("")}</select></div>
+        </div>` : `
+        <div class="w" style="background:var(--c2);padding:10px;border-radius:12px;display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:11px;font-weight:600;color:var(--mu)">📺 J'ai regardé des épisodes <span style="font-weight:400">(laisse vide si rien de nouveau)</span></span>
+          <select id="e_season" onchange="edRange()">${tempSeasons.map((sx,i)=>`<option value="${i}" ${String(i)===String(esv)?"selected":""}>${esc(sx.name||("Saison "+(i+1)))}${sx.year?" ("+sx.year+")":""} — ${Number(sx.ep)||0}/${Number(sx.total)||"?"} vus</option>`).join("")}</select>
+          <div class="row" style="flex-wrap:nowrap;gap:8px">
+            <span class="mu">De l'ép.</span><input id="e_from" type="text" inputmode="numeric" maxlength="4" placeholder="${nxEp}" value="${esc(d.ef||"")}" oninput="this.value=this.value.replace(/\\D/g,'');edCnt()" style="flex:1">
+            <span class="mu">à</span><input id="e_to" type="text" inputmode="numeric" maxlength="4" placeholder="${nxEp}" value="${esc(d.et||"")}" oninput="this.value=this.value.replace(/\\D/g,'');edCnt()" style="flex:1">
+          </div>
+          <div id="e_cnt" class="mu"></div>
+          <label style="font-size:11px;font-weight:600;color:var(--mu);display:flex;flex-direction:column;gap:4px">📅 Quand ? (touche pour ouvrir le calendrier)
+            <input id="f_date" type="date" value="${esc(d.date||today())}">
+          </label>
+        </div>`}
+
+        <label class="w">Genres (séparés par des virgules)
+          <input id="f_gen" placeholder="Action, Fantasy, Drame..." value="${esc(d.genres||"")}">
+        </label>
+        <label>Studio
+          <input id="f_stu" placeholder="Ex: MAPPA, Ufotable..." value="${esc(d.studio||"")}">
+        </label>
+        <label style="justify-content:center">
+          <span style="display:flex;align-items:center;gap:6px;margin-top:14px;cursor:pointer;color:var(--tx);font-size:13px">
+            <input id="f_fav" type="checkbox" ${d.fav?"checked":""} style="width:18px;height:18px"> ❤️ Coup de cœur
+          </span>
+        </label>
+
+        <label class="w" style="flex-direction:row;align-items:center;gap:8px;color:var(--tx);font-size:12px"><input id="f_old" type="checkbox" ${d.old?"checked":""} style="width:16px;height:16px"> 📼 Déjà vu avant (ne pas compter comme nouveau dans ma collection)</label>
+        ${isNew ? `<label class="w" style="background:var(--c2);padding:9px;border-radius:12px;border:1px solid var(--bd)">
+          <span style="display:flex;align-items:center;gap:8px;color:var(--tx);font-size:12px">
+            <input id="f_autolog" type="checkbox" checked style="width:16px;height:16px">
+            Ajouter automatiquement les épisodes saisis dans mon bilan à la date choisie ci-dessus
+          </span>
+        </label>` : ""}
+
+        <div class="w row" style="justify-content:space-between;margin-top:8px">
+          ${!isNew ? `<button type="button" class="danger" onclick="deleteAnime('${esc(d.id)}')">🗑️ Supprimer</button>` : "<span></span>"}
+          <div class="row">
+            <button type="button" onclick="closeModal()">Annuler</button>
+            <button type="submit" class="pri">💾 Enregistrer</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>`;
+}
+
+function formState(){var v=function(i){return $(i)?$(i).value:""},c=function(i){return $(i)&&$(i).checked};
+  return{id:curId,title:v("f_title"),status:v("f_status")||"watching",type:v("f_type")||"TV",rating:parseFloat(v("f_rat"))||0,dur:+v("f_dur")||24,genres:v("f_gen"),studio:v("f_stu"),fav:c("f_fav"),old:c("f_old"),date:v("f_date"),when:v("f_when")||"exact",mon:v("f_mon"),es:v("e_season"),ef:v("e_from"),et:v("e_to")}}
+function addSeason(){var d=formState();var n=tempSeasons.length+1;tempSeasons.push({num:n,name:"Saison "+n,ep:0,total:12});renderAnimeModalHtml(!curId,d)}
+function removeSeason(idx){if(tempSeasons.length<=1){toast("Il faut au moins une saison !");return}var d=formState();tempSeasons.splice(idx,1);renderAnimeModalHtml(!curId,d)}
+
+async function handleCoverUpload(input){
+  var file = input.files && input.files[0];
+  if(!file) return;
+  toast("Optimisation de l'image...");
+  try {
+    tempCover = await compressImageFile(file, 450, 650, 0.82);
+    $("m_prev").innerHTML = `<img src="${tempCover}">`;
+    $("m_url").value = "";
+    toast("Image prête !");
+  } catch(e) {
+    toast("Erreur lors du chargement de l'image");
+  }
+}
+function updateCoverUrl(val){
+  tempCover = val.trim();
+  $("m_prev").innerHTML = tempCover ? `<img src="${esc(tempCover)}" onerror="this.remove()">` : "AN";
+}
+function clearCover(){
+  tempCover = "";
+  $("m_prev").innerHTML = "AN";
+  $("m_url").value = "";
+}
+function closeModal(){ $("modal").innerHTML = ""; }
+
+function saveAnimeForm(e, id){
+  e.preventDefault();
+  var title = $("f_title").value.trim();
+  if(!title){ toast("Écris le titre de l'anime"); return; }
+  var status = $("f_status").value;
+  var wh0 = awWhen(), dt = wh0.dt, apx = wh0.ap ? 1 : 0;
+  var rangeLog = null;
+  if(id && $("e_from")){
+    var ef = parseInt($("e_from").value,10)||0, et = parseInt($("e_to").value,10)||ef;
+    if(ef > 0){
+      var sx = tempSeasons[+$("e_season").value];
+      if(!sx){ toast("Choisis une saison"); return; }
+      if(et < ef){ toast("L'épisode de fin doit être après le début"); return; }
+      var tt = Number(sx.total)||0;
+      if(tt && et > tt){ toast("Cette saison n'a que " + tt + " ép. (change le total ci-dessus)"); return; }
+      var fs = fset(sx), cn = 0;
+      for(var q=ef;q<=et;q++) if(!fs[q]) cn++;
+      if(!cn){ toast("Ces épisodes sont des fillers ignorés"); return; }
+      if(et > (Number(sx.ep)||0)) sx.ep = et;
+      rangeLog = {n: cn, e: et, r: [{s: sx.name||"", f: ef-1, e: et}]};
+    }
+  }
+
+  // Calculer le total et les épisodes vus globaux
+  var totalWatched = tempSeasons.reduce((s, x) => s + canonEp(x), 0);
+  var allDone = tempSeasons.every(s => s.total && (Number(s.ep)||0) >= Number(s.total));
+  if(allDone && status === "watching") status = "done";
+
+  var data = {
+    title: title,
+    seasons: tempSeasons,
+    status: status,
+    type: $("f_type").value,
+    dur: Math.max(1, parseInt($("f_dur").value, 10) || 24),
+    rating: parseFloat($("f_rat").value) || 0,
+    genres: $("f_gen").value.trim(),
+    studio: $("f_stu").value.trim(),
+    fav: $("f_fav").checked,
+    old: $("f_old").checked,
+    cover: tempCover
+  };
+
+  if(id){
+    var it = byId(id);
+    if(it){
+      var oldStats = getAnimeStats(it);
+      var oldSe = JSON.parse(JSON.stringify(it.seasons||[]));
+      Object.assign(it, data);
+      if(status === "done" && !it.fin) it.fin = dt;
+      var newStats = getAnimeStats(it);
+      if(rangeLog){
+        if(!it.started) it.started = dt;
+        S.log.push({ id: it.id, d: dt, n: rangeLog.n, e: rangeLog.e, r: rangeLog.r, t: Date.now() });
+      } else if(newStats.totalWatched > oldStats.totalWatched){
+        var diff = newStats.totalWatched - oldStats.totalWatched;
+        if(!it.started) it.started = dt;
+        var rg = []; it.seasons.forEach(function(sx, ix){ var o = oldSe[ix], oe = o ? (Number(o.ep)||0) : 0, ne = Number(sx.ep)||0; if(ne > oe) rg.push({s: sx.name||"", f: oe, e: ne}); });
+        S.log.push({ id: it.id, d: dt, n: diff, e: newStats.ep, r: rg, ap: apx, t: Date.now() });
+      }
+    }
+    toast("Anime mis à jour !");
+  } else {
+    var newId = uid();
+    var item = Object.assign({
+      id: newId,
+      added: dt,
+      started: totalWatched > 0 ? dt : "",
+      fin: status === "done" ? dt : ""
+    }, data);
+    S.items.unshift(item);
+    var autoLog = $("f_autolog") && $("f_autolog").checked;
+    if(autoLog && totalWatched > 0){
+      var rg0 = tempSeasons.filter(function(sx){return (Number(sx.ep)||0) > 0}).map(function(sx){return {s: sx.name||"", f: 0, e: Number(sx.ep)||0}});
+      S.log.push({ id: newId, d: dt, n: totalWatched, e: getAnimeStats(item).ep, r: rg0, ap: apx, t: Date.now() });
+    }
+    toast("Anime ajouté avec ses saisons !");
+    if(filterSt !== "all") filterSt = status;
+  }
+  sd = dt; am = month = dt.slice(0,7); cy = year = +dt.slice(0,4);
+  save();
+  closeModal();
+  render();
+}
+
+function deleteAnime(id){
+  if(!confirm("Supprimer cet anime et son historique ?")) return;
+  S.items = S.items.filter(i => String(i.id) !== String(id));
+  S.log = S.log.filter(l => String(l.id) !== String(id));
+  save();
+  closeModal();
+  render();
+  toast("Anime supprimé");
+}
+
+function activeIdx(it){var i=it.seasons.findIndex(function(s){return (Number(s.ep)||0)<(Number(s.total)||12)});return i<0?it.seasons.length-1:i}
+function openLogModal(preselectedId){
+  if(!S.items.length){ toast("Ajoute d'abord un anime !"); openAnimeModal(); return; }
+  var opts = S.items.map(i => `<option value="${esc(i.id)}" ${String(i.id)===String(preselectedId)?"selected":""}>${esc(i.title)}</option>`).join("");
+  $("modal").innerHTML = `<div class="mod" onclick="if(event.target===this)closeModal()">
+    <div>
+      <div class="row" style="justify-content:space-between;margin-bottom:12px">
+        <h3 style="font-size:18px">📺 J'ai regardé…</h3>
+        <button onclick="closeModal()" style="padding:5px 10px">✕</button>
+      </div>
+      <form onsubmit="saveLogForm(event)" class="f" novalidate>
+        <label class="w">Anime
+          <select id="l_anime" onchange="logSeasons()">${opts}</select>
+        </label>
+        <label class="w">Saison
+          <select id="l_season" onchange="logRange()"></select>
+        </label>
+        <label>De l'épisode
+          <input id="l_from" type="text" inputmode="numeric" maxlength="4" oninput="this.value=this.value.replace(/\\D/g,'');logCnt()">
+        </label>
+        <label>À l'épisode
+          <input id="l_to" type="text" inputmode="numeric" maxlength="4" oninput="this.value=this.value.replace(/\\D/g,'');logCnt()">
+        </label>
+        <div class="w mu" id="l_cnt" style="margin-top:-4px"></div>
+        <label class="w">📅 Quand ? (touche pour ouvrir le calendrier)
+          <input id="l_date" type="date" value="${sd || today()}">
+        </label>
+        <div class="w row" style="justify-content:flex-end;margin-top:8px">
+          <button type="button" onclick="closeModal()">Annuler</button>
+          <button type="submit" class="pri">✅ Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+  logSeasons();
+}
+function logSeasons(){
+  var it = byId($("l_anime").value); if(!it) return;
+  var ai = activeIdx(it);
+  $("l_season").innerHTML = it.seasons.map((s,i) => `<option value="${i}" ${i===ai?"selected":""}>${esc(s.name||("Saison "+(i+1)))}${s.year?" ("+s.year+")":""} — ${Number(s.ep)||0}/${Number(s.total)||"?"} vus</option>`).join("");
+  logRange();
+}
+function logRange(){
+  var it = byId($("l_anime").value), s = it && it.seasons[+$("l_season").value]; if(!s) return;
+  var nx = (Number(s.ep)||0) + 1, t = Number(s.total)||0;
+  if(t && nx > t) nx = t;
+  $("l_from").value = nx; $("l_to").value = nx; logCnt();
+}
+function logCnt(){
+  var it = byId($("l_anime").value), s = it && it.seasons[+$("l_season").value], el = $("l_cnt"); if(!s || !el) return;
+  var a = parseInt($("l_from").value,10)||0, b = parseInt($("l_to").value,10)||a, f = fset(s), n = 0;
+  if(a && b >= a){ for(var i=a;i<=b && i-a<3000;i++) if(!f[i]) n++; }
+  el.textContent = n ? "= " + n + " épisode" + (n>1?"s":"") + " (ép. " + a + (b>a?" → "+b:"") + ")" : "";
+}
+
+function saveLogForm(e){
+  e.preventDefault();
+  var it = byId($("l_anime").value); if(!it) return;
+  var s = it.seasons[+$("l_season").value]; if(!s) return;
+  var from = parseInt($("l_from").value,10)||0, to = parseInt($("l_to").value,10)||from, d = $("l_date").value || today();
+  if(from < 1){ toast("Indique l'épisode de départ"); return; }
+  if(to < from){ toast("L'épisode de fin doit être après le début"); return; }
+  var tot = Number(s.total)||0;
+  if(tot && to > tot){ toast("Cette saison n'a que " + tot + " ép. (change le total dans la fiche)"); return; }
+  var f = fset(s), n = 0;
+  for(var i=from;i<=to;i++) if(!f[i]) n++;
+  if(!n){ toast("Ces épisodes sont des fillers ignorés"); return; }
+  if(to > (Number(s.ep)||0)) s.ep = to;
+  if(!it.started) it.started = d;
+  var allDone = it.seasons.every(function(x){ return x.total && (Number(x.ep)||0) >= Number(x.total); });
+  if(allDone){ it.status = "done"; it.fin = d; }
+  S.log.push({ id: it.id, d: d, n: n, e: to, r: [{s: s.name||"", f: from-1, e: to}], t: Date.now() });
+  sd = d; am = month = d.slice(0,7); cy = year = +d.slice(0,4);
+  save(); closeModal(); render();
+  toast("✅ " + it.title + " · " + (s.name||"") + " ép. " + from + (to>from ? " → " + to : "") + " enregistré");
+}
+
+function vAnimes(){
+  if(!S.items.length){
+    return `<div class="panel" style="text-align:center;padding:30px 16px;margin-top:14px">
+      <div style="font-size:44px">🎌</div>
+      <h3>Ta collection est vide</h3>
+      <p class="mu">Ajoute tes animes et paramètre tes saisons et épisodes.</p>
+      <div class="row" style="justify-content:center;margin-top:12px">
+        <button class="pri" onclick="openAnimeModal()">+ Ajouter mon premier anime</button>
+      </div>
+    </div>`;
+  }
+  var list = S.items.filter(it => {
+    var matchSt = filterSt === "all" || it.status === filterSt;
+    var matchQ = !searchQ || (it.title||"").toLowerCase().includes(searchQ.toLowerCase()) || (it.genres||"").toLowerCase().includes(searchQ.toLowerCase());
+    return matchSt && matchQ;
+  });
+  var counts = { all: S.items.length };
+  ORD.forEach(k => counts[k] = S.items.filter(i => i.status === k).length);
+
+  return `
+    <div class="row" style="margin:10px 0">
+      <input type="search" placeholder="🔍 Rechercher un anime, un genre..." value="${esc(searchQ)}" oninput="searchQ=this.value;render()" style="flex:1;min-width:180px">
+    </div>
+    <div class="row" style="overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px;margin-bottom:8px">
+      <button class="${filterSt==='all'?'on':''}" onclick="filterSt='all';render()" style="white-space:nowrap;font-size:12px">Tous (${counts.all})</button>
+      ${ORD.map(k => `<button class="stc ${filterSt===k?'on':''}" onclick="filterSt='${k}';render()" style="--c:${STC[k]};white-space:nowrap">${ST[k]} (${counts[k]})</button>`).join("")}
+    </div>
+    ${list.length ? `<div class="grid">${list.map(it => cardR(it, null, true)).join("")}</div>` : `<div class="panel mu" style="text-align:center">Aucun anime dans ce filtre.</div>`}
+  `;
+}
+
+function buildDI(){var m={};S.log.forEach(x=>{if(x.n<=0)return;var it=byId(x.id);if(!it)return;var d=m[x.d]=m[x.d]||{};var r=d[x.id]=d[x.id]||{it:it,n:0,hi:0,t:0,rg:{},ap:0};r.n+=x.n;if(x.ap)r.ap=1;if(x.e)r.hi=Math.max(r.hi,x.e);(x.r||(x.e?[{s:"",f:x.e-x.n,e:x.e}]:[])).forEach(function(q){var k=q.s||"",z=r.rg[k];if(!z)r.rg[k]={s:k,f:q.f,e:q.e};else{z.f=Math.min(z.f,q.f);z.e=Math.max(z.e,q.e)}});if(x.t>r.t)r.t=x.t});var o={};Object.keys(m).forEach(k=>{o[k]=Object.keys(m[k]).map(i=>m[k][i]).sort((a,b)=>b.n-a.n)});return o}
+function rgTxt(r,short){var multi=r.it.seasons&&r.it.seasons.length>1,ks=Object.keys(r.rg);if(short)ks=ks.slice(0,1);return ks.map(function(k){var q=r.rg[k],a=q.f+1,b=q.e;if(b<a)return"";var core=short?(b>a?a+"→"+b:""+b):(b>a?"ép. "+a+" → "+b:"ép. "+b);return(!short&&multi&&q.s?q.s+" · ":"")+core}).filter(Boolean).join(" · ")}
+
+function vCal(){
+  var DI=buildDI(),dm={};Object.keys(DI).forEach(k=>{dm[k]=DI[k].reduce((s,r)=>s+r.n,0)});
+  var ctl=`<div class="row" style="margin:8px 0"><button class="${cmode==="m"?"on":""}" onclick="cmode='m';render()">Mois</button><button class="${cmode==="y"?"on":""}" onclick="cmode='y';render()">Année</button><button onclick="openLogModal()" style="margin-left:auto;font-size:12px">+ Logger ici</button></div>`;
+  if(cmode==="y"){var B=bil(String(cy)),mx=Math.max(1,...Object.keys(dm).filter(k=>k.slice(0,4)==cy).map(k=>dm[k])),h="";
+   for(var k=0;k<12;k++){var P=cy+"-"+pad(k+1),dim=new Date(cy,k+1,0).getDate(),f=(new Date(cy,k,1).getDay()+6)%7,c="",e=0;for(var i=0;i<f;i++)c+="<i style='background:none'></i>";
+    for(var d=1;d<=dim;d++){var v=dm[P+"-"+pad(d)]||0;e+=v;c+=v?`<i class="on" style="opacity:${.4+.6*v/mx}"></i>`:"<i></i>"}
+    h+=`<div class="panel ym" onclick="am='${P}';cmode='m';render()"><div class="row"><b style="text-transform:capitalize;flex:1">${new Date(cy,k,1).toLocaleDateString("fr-FR",{month:"long"})}</b><span class="mu">${e} ép.</span></div><div class="mg">${c}</div></div>`}
+   return ctl+`<div class="row" style="margin:8px 0"><button onclick="cy--;render()">‹</button><b style="flex:1;text-align:center">${cy}</b><button onclick="cy++;render()">›</button></div><div class="kpi k4"><div><b>${B.eps}</b>épisodes</div><div><b>${(B.mins/60).toFixed(0)} h</b>visionnage</div><div><b>${B.days}</b>jours actifs</div><div><b>${B.arr.length}</b>séries</div></div><h2>Mois par mois</h2><div class="yg">${h}</div>`+(B.arr.length?`<h2>Les plus vus de ${cy}</h2><div class="rh">${B.arr.slice(0,10).map(a=>cardR(a[0],a[1]+" ép.")).join("")}</div>`:"")}
+  var y=+am.slice(0,4),m=+am.slice(5)-1,dim=new Date(y,m+1,0).getDate(),first=(new Date(y,m,1).getDay()+6)%7,cells=DJ.map(d=>`<div class="hd">${d}</div>`).join("");
+  for(var i=0;i<first;i++)cells+="<div></div>";
+  for(var d=1;d<=dim;d++){
+    var k=am+"-"+pad(d),L=DI[k];
+    if(L){
+      var tot=dm[k], topIt=L[0].it;
+      cells+=`<div class="dy w ${k===sd?"sel":""} ${k===today()?"td":""}" style="background:${gr(topIt)}" onclick="sd='${k}';render()">
+        ${topIt.cover?`<img class="bg" src="${esc(topIt.cover)}" alt="">`:""}
+        <b>${d}</b><span>${tot}${rgTxt(L[0],1)?'<s class="rg">'+rgTxt(L[0],1)+'</s>':""}</span>${L.length>1?`<i>+${L.length-1}</i>`:""}
+      </div>`;
+    } else {
+      cells+=`<div class="dy e ${k===sd?"sel":""} ${k===today()?"td":""}" onclick="sd='${k}';render()"><b>${d}</b></div>`;
+    }
+  }
+  var gl=DI[sd]||[],tot=gl.reduce((s,r)=>s+r.n,0),mins=gl.reduce((s,r)=>s+r.n*dur(r.it),0),B2=bil(am);
+  return ctl+`<div class="row" style="margin:8px 0"><button onclick="am=pm(am);render()">‹</button><b style="text-transform:capitalize;flex:1;text-align:center">${mlabel(am)}</b><button onclick="var d=new Date(${y},${m+1},1);am=d.getFullYear()+'-'+pad(d.getMonth()+1);render()">›</button></div><div class="kpi k4" style="margin-bottom:10px"><div><b>${B2.eps}</b>épisodes</div><div><b>${(B2.mins/60).toFixed(1)} h</b>visionnage</div><div><b>${B2.days}</b>jours actifs</div><div><b>${B2.arr.length}</b>séries</div></div><div class="panel"><div class="cw">${cells}</div></div>`+
+  `<h2>${new Date(sd+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</h2><div class="panel">`+(gl.length?`<div class="mu" style="margin-bottom:6px">${tot} épisode${tot>1?"s":""} · ${(mins/60).toFixed(1)} h</div>`+gl.map(r=>`<div class="ev" style="cursor:pointer" onclick="openAnimeModal('${esc(r.it.id)}')"><div class="t" style="background:${gr(r.it)}">${r.it.cover?`<img src="${esc(r.it.cover)}">`:""}</div><div style="flex:1"><b>${esc(r.it.title)}</b><div class="mu">+${r.n} ép.${rgTxt(r)?" · <b style=\"color:var(--ac2)\">"+esc(rgTxt(r))+"</b>":""}${r.ap?" · ≈ approx.":""}</div></div><span class="pill">+${r.n}</span></div>`).join(""):'<p class="mu">Rien regardé ce jour-là.</p>')+`</div>`+(B2.arr.length?`<h2>Vu en ${mlabel(am)}</h2><div class="rh">${B2.arr.map(a=>cardR(a[0],a[1]+" ép.")).join("")}</div>`:"")
+}
+
+function shiftP(d){if(bm==="m"){var t=new Date(+month.slice(0,4),+month.slice(5)-1+d,1);month=t.getFullYear()+"-"+pad(t.getMonth()+1)}else year+=d;render()}
+function histChips(){
+ var set={},key=function(d){return bm==="m"?d.slice(0,7):d.slice(0,4)};
+ S.log.forEach(function(x){if(x.d&&x.n>0)set[key(x.d)]=1});
+ S.items.forEach(function(i){[i.fin,i.added].forEach(function(d){if(d)set[key(d)]=1})});
+ var ks=Object.keys(set).sort().reverse();if(!ks.length)return"";
+ var cur=bm==="m"?month:String(year);
+ return '<div class="mu" style="margin:6px 0 4px">Bilans disponibles</div><div class="row" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px">'+ks.map(function(k){
+  var lb=bm==="m"?new Date(+k.slice(0,4),+k.slice(5)-1,1).toLocaleDateString("fr-FR",{month:"short",year:"2-digit"}):k;
+  var oc=bm==="m"?"month='"+k+"';render()":"year="+k+";render()";
+  return '<button class="'+(k===cur?"on":"")+'" style="white-space:nowrap;font-size:12px;flex:none;text-transform:capitalize" onclick="'+oc+'">'+lb+'</button>'}).join("")+'</div>'}
+function vBilan(){var p=period(),B=bil(p.P),y=bm==="m"?+month.slice(0,4):year;
+ var ctl=`<div class="row" style="margin:8px 0"><button class="${bm==="m"?"on":""}" onclick="bm='m';render()">Mois</button><button class="${bm==="y"?"on":""}" onclick="bm='y';render()">Année</button><span style="margin-left:auto"></span><button onclick="shiftP(-1)" aria-label="Précédent">‹</button>${bm==="m"?`<input type="month" value="${month}" onchange="month=this.value||month;render()" style="max-width:150px">`:`<input type="number" style="width:90px" value="${year}" onchange="year=+this.value||year;render()">`}<button onclick="shiftP(1)" aria-label="Suivant">›</button></div>${histChips()}`,extra="";
+ if(bm==="m"){var P2=bil(pm(month)),pct=Math.min(100,Math.round(B.eps/S.goal*100)),df=B.eps-P2.eps;extra=`<div class="kpi" style="margin-top:10px"><div><b>${df>=0?"+":""}${df}</b>vs mois précédent</div><div><b>${pct}%</b>objectif (${S.goal})</div></div><div class="bar" style="height:9px;margin:8px 0"><i style="width:${pct}%"></i></div>`}
+ else{var yr=[];for(var k=1;k<=12;k++)yr.push(bil(y+"-"+pad(k)).eps);extra=`<h2>Mois par mois</h2><div class="panel">${colBars(yr,"JFMAMJJASOND".split(""))}</div>`}
+ var top=B.seen.filter(i=>i.rating).sort((a,b)=>b.rating-a.rating).slice(0,5);
+ return ctl+`<button class="pri" style="width:100%;padding:14px;font-size:16px;font-weight:700;background:linear-gradient(135deg,#1E56E8,#0B2A8F)" onclick="wrOpen()">▶ Lancer mon bilan animé</button><div class="wrap"><span style="text-transform:capitalize;opacity:.85;font-size:13px">${p.l}</span><b>${B.eps} épisodes · ${(B.mins/60).toFixed(1)} h</b><div style="font-size:13px;opacity:.9">${B.fin.length} terminé(s) · ${B.added.length} ajouté(s)${B.arr[0]?" · Top : "+esc(B.arr[0][0].title):""}</div></div>`+
+ `<h2>📲 Ma story · <span style="text-transform:capitalize">${esc(p.l)}</span></h2><div class="panel"><div id="sc" class="mu" style="text-align:center">Création de l’image…</div><div class="row" style="margin-top:10px;justify-content:center"><button class="pri" onclick="shareStory()">📤 Partager</button><button onclick="dlStory()">⬇️ Télécharger</button></div></div>`+
+ `<div class="kpi k4"><div><b>${B.days}</b>jours actifs</div><div><b>${avg(B.seen)} ★</b>note moy.</div><div><b>${B.gs.length}</b>genres vus</div><div><b>${B.arr.length}</b>séries</div></div>`+extra+
+ `<h2>Les plus regardés</h2><div class="panel">${B.arr.length?bars(B.arr.slice(0,6).map(a=>[a[0].title,a[1]])," ép."):'<span class="mu">Aucun épisode enregistré sur cette période.</span>'}</div>`+(B.gs.length?`<h2>Genres</h2><div class="panel">${bars(B.gs.slice(0,6))}</div>`:"")+(B.stu.length?`<h2>Studios</h2><div class="panel">${bars(B.stu.slice(0,5))}</div>`:"")+(B.fin.length?`<h2>✅ Terminés</h2><div class="rh">${B.fin.map(i=>cardR(i)).join("")}</div>`:"")+(top.length?`<h2>⭐ Mieux notés</h2><div class="rh">${top.map(i=>cardR(i)).join("")}</div>`:"")}
+
+function accPanel(){
+ if(!window.KC)return '<div class="panel"><b>☁️ Compte</b><p class="mu">Cloud non configuré (colle ta firebaseConfig dans le code) ou en cours de chargement.</p></div>';
+ if(fbUser)return '<div class="panel"><b>☁️ '+esc(fbUser.email||"Connecté")+'</b><p class="mu">Tes données sont synchronisées automatiquement.</p><button onclick="KC.out()">Se déconnecter</button></div>';
+ return '<div class="panel"><b>☁️ Compte</b><p class="mu">Connecte-toi pour retrouver ta collection sur tous tes appareils.</p><div class="row"><input id="ae" type="email" placeholder="Email" style="flex:1"><input id="ap" type="password" placeholder="Mot de passe (6+)" style="flex:1"></div><div class="row" style="margin-top:8px"><button class="pri" onclick="KC.auth(\'in\')">Connexion</button><button onclick="KC.auth(\'up\')">Créer un compte</button><button onclick="KC.google()">Google</button></div></div>'}
+function vData(){var n=S.items.length;return accPanel()+`
+  <div class="panel">
+    <b>👤 Mon profil</b>
+    <div class="row" style="margin-top:8px">
+      <input type="text" value="${esc(S.prof.name)}" placeholder="Ton pseudo" onchange="S.prof.name=this.value||'Otaku';save();toast('Pseudo enregistré')">
+    </div>
+  </div>
+  <div class="panel">
+    <b>🎯 Objectif mensuel</b>
+    <div class="row" style="margin-top:8px">
+      <input type="number" min="1" style="width:90px" value="${S.goal}" onchange="S.goal=+this.value||30;save();toast('Objectif enregistré')">
+      <span class="mu">épisodes par mois</span>
+    </div>
+  </div>
+  <div class="panel">
+    <b>📥 Sauvegarde & Transfert</b>
+    <p class="mu">${n?n+" animes · "+S.log.length+" entrées d’historique":"Aucune donnée."}</p>
+    <input id="fi" type="file" accept=".json,application/json" hidden onchange="imp(this)">
+    <div class="row">
+      <button class="pri" onclick="exp()" ${n?"":"disabled"}>⬇️ Exporter (.json)</button>
+      <button onclick="$('fi').click()">📥 Importer (.json)</button>
+    </div>
+  </div>
+  <div class="panel">
+    <b>🧹 Tout effacer</b>
+    <button class="danger" onclick="wipe()">Effacer mes données</button>
+  </div>`}
+
+function wipe(){if(!confirm("Effacer toutes les données ?"))return;S=blank();save();render();toast("Données effacées (↩ pour annuler)")}
+function exp(){dlBlob(new Blob([JSON.stringify(S)],{type:"application/json"}),"kitaku-sauvegarde-"+today()+".json")}
+function imp(el){var f=el.files[0];if(!f)return;var r=new FileReader();r.onload=()=>{try{var o=JSON.parse(r.result);if(!o.items)throw 0;S=Object.assign(blank(),o);norm();save();tab="animes";render();toast("Import réussi")}catch(e){toast("Fichier invalide")}};r.readAsText(f)}
+
+// ===== Aides modale (période approximative + curseur) =====
+var MOIS=["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+function whenChg(){var ex=$("f_when").value==="exact";$("w_exact").style.display=ex?"":"none";$("w_mon").style.display=ex?"none":""}
+function awWhen(){var w=$("f_when")?$("f_when").value:"exact";if(!/^\d{4}$/.test(w))return{dt:($("f_date")&&$("f_date").value)||today(),ap:false};var mo=$("f_mon")?$("f_mon").value:"";return{dt:w+"-"+(mo||"06")+"-15",ap:true}}
+function edRange(){var sx=tempSeasons[+$("e_season").value];if(!sx)return;var nx=(Number(sx.ep)||0)+1;$("e_from").value="";$("e_to").value="";$("e_from").placeholder=nx;$("e_to").placeholder=nx;edCnt()}
+function edCnt(){var sx=tempSeasons[+$("e_season").value],el=$("e_cnt");if(!sx||!el)return;var a=parseInt($("e_from").value,10)||0,b=parseInt($("e_to").value,10)||a,f=fset(sx),n=0;if(a&&b>=a)for(var i=a;i<=b&&i-a<3000;i++)if(!f[i])n++;el.textContent=n?"= "+n+" épisode"+(n>1?"s":"")+" (ép. "+a+(b>a?" → "+b:"")+")":""}
+function setSE(i,v,fromSlider){var n=Math.max(0,parseInt(v,10)||0);tempSeasons[i].ep=n;if(fromSlider){if($("sv_"+i))$("sv_"+i).value=n}else if($("sr_"+i)){var r=$("sr_"+i);if(n>+r.max)r.max=n;r.value=n}}
+function setST(i,v){var n=Math.max(0,parseInt(v,10)||0);tempSeasons[i].total=n;var r=$("sr_"+i);if(r)r.max=n||Math.max(Number(tempSeasons[i].ep)||0,24)}
+
+// ===== AWARDS =====
+var awY=new Date().getFullYear(),awm="off",awAll=false,awC="";
+var GK={action:["action"],com:["comédie","comedie","comedy","humour"],dra:["drame","drama"],rom:["romance"],sol:["tranche de vie","slice of life"],ise:["isekai"],thr:["thriller","mystère","mystere","mystery","suspense","psycho"]};
+var AWC=(function(){
+ var A=function(id,n,ic,g,big){return{id:id,n:n,ic:ic,t:"a",g:g,big:big}},T=function(id,n,ic){return{id:id,n:n,ic:ic,t:"t"}};
+ var mk=function(top){return[A("aoy",top,"🏆",0,1),A("film","Film de l’année","🎬"),A("cont","Meilleure suite","🔁"),A("new","Meilleure nouveauté","🌟"),
+  A("anim","Meilleure animation","🎨"),A("chd","Meilleur character design","✏️"),A("bg","Meilleur décor","🏞️"),
+  A("rom","Meilleure romance","💞","rom"),A("com","Meilleure comédie","😂","com"),A("action","Meilleure action","⚔️","action"),A("ise","Meilleur isekai","🌀","ise"),A("dra","Meilleur drame","🎭","dra"),A("thr","Meilleur thriller","🕵️","thr"),A("sol","Meilleur slice of life","🍵","sol"),
+  T("main","Meilleur personnage principal","🦸"),T("supp","Meilleur personnage secondaire","🤝"),T("op","Meilleur opening","🎵"),T("ed","Meilleur ending","🎶")]};
+ return{off:mk("Anime de l’année"),perso:mk("Anime perso de l’année")}})();
+function awCat(id){return AWC[awm].find(function(c){return c.id===id})}
+function awSec(c){return c.t==="t"?"Personnages & musique":c.g?"Genres":["anim","chd","bg"].indexOf(c.id)>=0?"Technique":"Grands prix"}
+function awPeek(y,m,c){var a=S.awards&&S.awards[y];a=a&&a[m];var x=a&&a[c];return x?{w:x.w||null,n:x.n||[]}:{w:null,n:[]}}
+function awGet(y,m,c){S.awards=S.awards||{};var a=S.awards[y]=S.awards[y]||{};var b=a[m]=a[m]||{};var x=b[c]=b[c]||{w:null,n:[]};if(!x.n)x.n=[];return x}
+function awCount(y,m){var a=S.awards&&S.awards[y];a=a&&a[m];return a?Object.keys(a).filter(function(c){return a[c].w}).length:0}
+function awFirst(it){var m=null;S.log.forEach(function(x){if(String(x.id)===String(it.id)&&x.n>0&&(!m||x.d<m))m=x.d});return m}
+function awIsNew(it,y){if(it.old)return false;var f=awFirst(it)||it.added||"";return !f||f.slice(0,4)>=String(y)}
+function awGenre(it,k){var g=(it.genres||"").toLowerCase();return(GK[k]||[]).some(function(w){return g.indexOf(w)>=0})}
+function awYears(it){return(it.seasons||[]).map(function(x){return Number(x.year)||0}).filter(Boolean)}
+function awKindOff(it,y){var se=it.seasons||[];if(se[0]&&+se[0].year===+y)return"new";return se.some(function(x,i){return i>0&&+x.year===+y})?"cont":""}
+function awFit(c,it,m){if(c.id==="film")return it.type==="Film";if(c.id==="cont")return m==="off"?awKindOff(it,awY)==="cont":!awIsNew(it,awY);if(c.id==="new")return m==="off"?awKindOff(it,awY)==="new":awIsNew(it,awY);if(c.g)return awGenre(it,c.g);return true}
+function awCands(c,m){var yb=bil(String(awY)),eps={},strict=c.id==="film"||c.id==="cont"||c.id==="new",out=[];yb.arr.forEach(function(a){eps[a[0].id]=a[1]});
+ S.items.forEach(function(it){var fit=awFit(c,it,m),grp=0,ok=true;
+  if(!awAll){if(m==="perso")ok=yb.seen.indexOf(it)>=0&&(fit||!strict&&!c.g);else{var ys=awYears(it);if(ys.length)ok=ys.indexOf(awY)>=0;else grp=1}}
+  if(ok&&!awAll&&m==="perso"&&c.g&&!fit)ok=false;
+  if(ok&&strict&&!fit)ok=false;
+  if(ok)out.push({it:it,eps:eps[it.id]||0,fit:fit,grp:grp})});
+ return out.sort(function(a,b){return(a.grp-b.grp)||(b.fit-a.fit)||(b.eps-a.eps)||((b.it.rating||0)-(a.it.rating||0))})}
+function awE(id){var it=byId(id);return it?{id:it.id,t:it.title}:null}
+function awSame(a,b){return !!(a&&b&&(a.id&&b.id?String(a.id)===String(b.id):String(a.t).toLowerCase()===String(b.t).toLowerCase()))}
+function awS(){return awGet(awY,awm,awC)}
+function awDone(){save();awPickRender();render()}
+function awSetW(e){if(!e)return;var s=awS();s.w=awSame(s.w,e)?null:e;s.n=s.n.filter(function(x){return !awSame(x,e)});awDone()}
+function awToggN(e){if(!e)return;var s=awS();if(awSame(s.w,e)){toast("Déjà gagnant");return}var i=s.n.findIndex(function(x){return awSame(x,e)});if(i>=0)s.n.splice(i,1);else{if(s.n.length>=4){toast("4 nommés maximum");return}s.n.push(e)}awDone()}
+function awW(id){awSetW(awE(id))}function awN(id){awToggN(awE(id))}
+var awImg="";
+function awCT(){var v=(($("aw_t")||{}).value||"").trim();if(!v){toast("Écris d’abord un nom");return null}var e={t:v};if(awImg)e.im=awImg;return e}
+function awCommit(e){var s=awS();s.w=e;s.n=s.n.filter(function(x){return !awSame(x,e)});awImg="";save();closeModal();render();toast("🏆 "+e.t+" enregistré")}
+function awWT(){var e=awCT();if(!e)return;var c=awCat(awC);if(c.t==="t")return awCommit(e);awImg="";awSetW(e)}
+function awNT(){var e=awCT();if(!e)return;awImg="";awToggN(e)}
+function awFin(){var t=(($("aw_t")||{}).value||"").trim();if(t){awCommit(awCT())}else closeModal()}
+function awRm(i){var s=awS();if(i<0)s.w=null;else s.n.splice(i,1);awDone()}
+function openAwPick(id){awC=id;awAll=false;var c=awCat(id),s=awPeek(awY,awm,id);awImg=(c&&c.t==="t"&&s.w&&s.w.im)||"";awPickRender()}
+async function awUp(inp){var f=inp.files&&inp.files[0];if(!f)return;try{awImg=await compressImageFile(f,360,500,0.78);awPv();toast("Image prête")}catch(e){toast("Image impossible à charger")}}
+function awUrl(v){awImg=v.trim();awPv()}
+function awPv(){var p=$("aw_pv");if(p)p.innerHTML=awImg?'<img src="'+esc(awImg)+'" alt="" onerror="this.remove()">':"📷"}
+function awRow(r,s){var it=r.it,isW=s.w&&String(s.w.id)===String(it.id),isN=s.n.some(function(e){return String(e.id)===String(it.id)}),ys=awYears(it).filter(function(v,i,a){return a.indexOf(v)===i}),
+ sub=awm==="off"?(ys.length?"Saisons : "+ys.join(", "):"Année non renseignée"):(r.eps?r.eps+" ép. en "+awY:"");
+ return '<div class="ev"><div class="t" style="background:'+gr(it)+'">'+(it.cover?'<img src="'+esc(it.cover)+'" alt="">':"")+'</div><div style="flex:1"><b>'+esc(it.title)+'</b><div class="mu">'+sub+(it.rating?" · ★ "+it.rating:"")+'</div></div><button class="'+(isW?"on":"")+'" onclick="awW(\''+esc(it.id)+'\')" aria-label="Gagnant">🏆</button><button class="'+(isN?"on":"")+'" onclick="awN(\''+esc(it.id)+'\')" aria-label="Nommé">◎</button></div>'}
+function awPickRender(){var c=awCat(awC);if(!c)return;var mod=document.querySelector("#modal .mod"),sc=mod?mod.scrollTop:0,s=awPeek(awY,awm,c.id),txt=c.t==="t",chips=[];
+ if(s.w&&!txt)chips.push('<span class="pill" style="background:#e0b43c33;color:var(--tx)">🏆 '+esc(s.w.t)+' <b onclick="awRm(-1)" style="cursor:pointer;padding:0 4px">✕</b></span>');
+ if(!txt)s.n.forEach(function(e,i){chips.push('<span class="pill">◎ '+esc(e.t)+' <b onclick="awRm('+i+')" style="cursor:pointer;padding:0 4px">✕</b></span>')});
+ var form=`<div class="row" style="flex-wrap:nowrap;align-items:flex-start;gap:10px"><div id="aw_pv" class="prev-img" onclick="$('aw_f').click()" style="cursor:pointer">${awImg?'<img src="'+esc(awImg)+'" alt="">':"📷"}</div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><input id="aw_t" placeholder="${txt?"Nom (ex : Gojo, Unravel…)":"Titre d’un anime hors collection"}" value="${esc(txt&&s.w?s.w.t:"")}" onkeydown="if(event.key==='Enter'){event.preventDefault();awWT()}"><input type="file" id="aw_f" accept="image/*" hidden onchange="awUp(this)"><div class="row"><button type="button" onclick="$('aw_f').click()" style="font-size:12px;padding:6px 10px">📁 Choisir une image</button></div><input type="url" id="aw_u" placeholder="ou lien d’image (https://…)" value="${esc(awImg&&awImg.indexOf("data:")!==0?awImg:"")}" oninput="awUrl(this.value)" style="font-size:12px;padding:6px 9px"></div></div>`;
+ var body;
+ if(txt){body=(chips.length?"":"")+'<div class="panel">'+form+'<button class="pri" style="width:100%;margin-top:10px" onclick="awWT()">✅ Enregistrer</button></div>'+(s.w?'<div class="row" style="justify-content:center"><button class="danger" onclick="awRm(-1);closeModal()" style="font-size:12px">Retirer</button></div>':"")}
+ else{var L=awCands(c,awm),rows="",g1=false;
+  L.forEach(function(r){if(r.grp===1&&!g1){g1=true;rows+='<div class="mu" style="margin:8px 0 2px">Année de saison non renseignée</div>'}rows+=awRow(r,s)});
+  if(!rows)rows=awm==="off"?'<p class="mu">Aucun anime avec une saison sortie en '+awY+'. Renseigne l’année dans chaque saison depuis la fiche de l’anime, ou écris un titre ci-dessous.</p>':'<p class="mu">Aucun anime vu en '+awY+' dans cette catégorie.</p>';
+  var tog='<button class="'+(awAll?"on":"")+'" onclick="awAll=!awAll;awPickRender()" style="font-size:12px;margin-bottom:6px">'+(awAll?"Toute ma collection":(awm==="off"?"Saisons de "+awY:"Vus en "+awY))+' ↔</button>';
+  body=(chips.length?'<div class="row" style="margin-bottom:8px">'+chips.join("")+'</div>':'<p class="mu" style="margin:0 0 8px">🏆 = gagnant · ◎ = nommé (4 max)</p>')+tog+'<div style="max-height:40vh;overflow-y:auto">'+rows+'</div><div class="panel" style="margin-top:10px"><span class="mu">Autre titre (image + nom)</span><div style="margin-top:6px">'+form+'<div class="row" style="margin-top:8px"><button class="pri" onclick="awWT()">🏆 Gagnant</button><button onclick="awNT()">◎ Nommé</button></div></div></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="pri" onclick="awFin()">Terminé</button></div>'}
+ $("modal").innerHTML='<div class="mod" onclick="if(event.target===this)closeModal()"><div><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="font-size:18px">'+c.ic+' '+esc(c.n)+' · '+awY+'</h3><button onclick="closeModal()" style="padding:5px 10px">✕</button></div>'+body+'</div></div>';
+ var m2=document.querySelector("#modal .mod");if(m2)m2.scrollTop=sc}
+function awAuto(){awAll=false;var n=0;AWC.perso.forEach(function(c){if(c.t!=="a")return;var s=awGet(awY,"perso",c.id);if(s.w)return;var L=awCands(c,"perso");if(!L.length)return;
+  var sc=function(r){return(r.it.rating||0)*100+r.eps+(r.it.fav?50:0)};L.sort(function(a,b){return sc(b)-sc(a)});
+  var e=function(r){return{id:r.it.id,t:r.it.title}};s.w=e(L[0]);s.n=L.slice(1,3).map(e);n++});
+ if(n){save();render();toast("✨ "+n+" catégorie"+(n>1?"s":"")+" remplie"+(n>1?"s":"")+" automatiquement")}else toast("Rien à remplir : ajoute des animes vus en "+awY)}
+function awCard(c){var s=awPeek(awY,awm,c.id),w=s.w,it=w&&w.id?byId(w.id):null,nn=s.n.filter(function(e){return !awSame(e,w)}),src=(it&&it.cover)||(w&&w.im)||"";
+ return '<div class="awc '+(w?"has ":"")+(c.big?"big":"")+'" onclick="openAwPick(\''+c.id+'\')"><div class="awi" style="'+(w&&c.t==="a"?"background:"+gr({title:w.t}):"")+'">'+(src?'<img src="'+esc(src)+'" alt="" onerror="this.remove()">':(w&&c.t==="a"?ini(w.t):c.ic))+'</div><div class="awb" style="flex:1;min-width:0"><div class="awn">'+c.ic+' '+esc(c.n)+'</div><div class="aww">'+(w?esc(w.t):(c.t==="t"?"Ajouter image + nom":"Choisir le gagnant"))+'</div>'+(nn.length?'<div class="mu">Nommés : '+nn.map(function(e){return esc(e.t)}).join(" · ")+'</div>':"")+'</div>'+(w?'<span class="awm">🏆</span>':"")+'</div>'}
+function awHist(){var ys=Object.keys(S.awards||{}).filter(function(y){return awCount(y,"off")+awCount(y,"perso")>0}).sort().reverse();if(!ys.length)return"";
+ var row=function(y,m){var w=awPeek(y,m,"aoy").w,it=w&&w.id?byId(w.id):null;return '<div class="ev"><div class="t" style="background:'+gr({title:w?w.t:""})+'">'+(it&&it.cover?'<img src="'+esc(it.cover)+'" alt="">':"")+'</div><div style="flex:1"><div class="mu">'+(m==="off"?"🏆 Anime de l’année":"⭐ Anime perso de l’année")+'</div><b>'+(w?esc(w.t):"—")+'</b></div><span class="pill">'+awCount(y,m)+' prix</span></div>'};
+ return '<h2>📜 Palmarès des années</h2>'+ys.map(function(y){return '<div class="panel awp" onclick="awY='+(+y)+';window.scrollTo(0,0);render()"><div class="awyh">'+y+'</div>'+row(y,"off")+row(y,"perso")+'</div>'}).join("")}
+function vAwards(){var cs=AWC[awm],done=cs.filter(function(c){return awPeek(awY,awm,c.id).w}).length,pc=Math.round(done/cs.length*100),off=awm==="off";
+ var seg='<div class="aws"><button class="'+(off?"on":"")+'" onclick="awm=\'off\';render()">🏆 Anime de l’année</button><button class="'+(!off?"on":"")+'" onclick="awm=\'perso\';render()">⭐ Awards perso</button></div>';
+ var hero='<div class="awh"><div class="awtr">🏆</div><div class="awk">'+(off?"Anime Awards":"Mes Awards")+'</div><div class="awyr">'+awY+'</div><p class="mu" style="margin:6px 8px 10px">'+(off?"Seuls les animes dont une saison est sortie en "+awY+" sont proposés (renseigne l’année de chaque saison). Un gagnant et jusqu’à 4 nommés par catégorie.":"Basés sur ce que tu as vraiment regardé en "+awY+" : suites et nouveautés.")+'</p><div class="bar" style="max-width:260px;margin:0 auto"><i style="width:'+pc+'%"></i></div><div class="mu">'+done+' / '+cs.length+' catégories attribuées</div></div>';
+ var yn='<div class="row" style="justify-content:center;margin:6px 0"><button onclick="awY--;render()" aria-label="Année précédente">‹</button><b style="min-width:80px;text-align:center">'+awY+'</b><button onclick="awY++;render()" aria-label="Année suivante">›</button></div>';
+ var extra="";
+ if(!off){var yb=bil(String(awY)),nw=yb.seen.filter(function(it){return awIsNew(it,awY)}).length;extra='<div class="kpi" style="margin-bottom:10px"><div><b>'+yb.seen.length+'</b>séries vues</div><div><b>'+nw+'</b>nouveautés</div><div><b>'+(yb.seen.length-nw)+'</b>suites</div></div><button class="pri" style="width:100%;margin-bottom:10px" onclick="awAuto()">✨ Remplir automatiquement avec mes notes</button>'}
+ var secs=[],map={};cs.forEach(function(c){var k=awSec(c);if(!map[k]){map[k]=[];secs.push(k)}map[k].push(c)});
+ return seg+hero+yn+extra+secs.map(function(k){return '<h2>'+esc(k)+'</h2><div class="awg">'+map[k].map(awCard).join("")+'</div>'}).join("")+awHist()}
+
+function nav(){$("nav").innerHTML=[["animes","🎌","Animes"],["cal","📆","Calendrier"],["bilan","📊","Bilan"],["awards","🏆","Awards"],["data","⚙️","Réglages"]].map(t=>`<button class="${tab===t[0]?"on":""}" onclick="tab='${t[0]}';render();window.scrollTo(0,0)"><span>${t[1]}</span>${t[2]}</button>`).join("")}
+function render(){var y=window.scrollY;updUndo();nav();document.body.classList.toggle("gt",tab==="awards");$("v").innerHTML={animes:vAnimes,cal:vCal,bilan:vBilan,awards:vAwards,data:vData}[tab]();window.scrollTo(0,y);if(tab==="bilan"&&S.items.length)refreshStory()}
+
+loadS();LAST=JSON.stringify(S);render();
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signInWithPopup,GoogleAuthProvider,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,getDoc,setDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+// ⬇️ COLLE ICI TA CONFIG FIREBASE (Paramètres du projet > Tes applications > Web)
+const cfg={apiKey:"AIzaSyCmoNLwt9F9tq4Jo8Py-pJJMiuIBINWX20",authDomain:"kitaku-e2667.firebaseapp.com",projectId:"kitaku-e2667",storageBucket:"kitaku-e2667.firebasestorage.app",messagingSenderId:"669149087468",appId:"1:669149087468:web:2cd8c8817e17d9edd847c9"};
+{
+ const app=initializeApp(cfg),au=getAuth(app),db=getFirestore(app),err=e=>toast("❌ "+(e.code||e.message));
+ window.KC={
+  auth:m=>(m==="up"?createUserWithEmailAndPassword:signInWithEmailAndPassword)(au,$("ae").value,$("ap").value).catch(err),
+  google:()=>signInWithPopup(au,new GoogleAuthProvider()).catch(err),
+  out:()=>signOut(au),
+  push:()=>setDoc(doc(db,"users",au.currentUser.uid),{data:JSON.stringify(S),t:S.t})
+ };
+ onAuthStateChanged(au,async u=>{fbUser=u;
+  if(u){try{const s=await getDoc(doc(db,"users",u.uid));
+   if(s.exists()&&s.data().t>(S.t||0)){S=Object.assign(blank(),JSON.parse(s.data().data));norm();noHist=true;save();noHist=false;toast("☁️ Données synchronisées")}
+   else if(S.items.length)await KC.push()}catch(e){err(e)}}
+  render()});
+}
+</script></body></html>
